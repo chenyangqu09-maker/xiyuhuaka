@@ -1,0 +1,17 @@
+{
+ "name": "喜遇花咖 · 作品集",
+ "short_name": "喜遇花咖",
+ "description": "花店作品集：按分类浏览、搜索、心愿单",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#f6f3ee",
+ "theme_color": "#f6f3ee",
+ "icons": [
+  {
+   "src": "uploads/demo-2.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
+}

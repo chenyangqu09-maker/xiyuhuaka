@@ -1,0 +1,1755 @@
+{
+ "shop": {
+  "name": "喜遇花咖",
+  "slogan": "把想说的话，交给一束花",
+  "intro": "主理人 · 陈阳｜提前 2 天预订，同城当日可送",
+  "phone": "16666448546",
+  "wechat": "xiyuhuaka",
+  "cover": "/uploads/demo-2.svg",
+  "musicTrack": "random",
+  "musicAuto": true
+ },
+ "categories": [
+  {
+   "id": "ae4c8b4c",
+   "name": "花束",
+   "order": 0
+  },
+  {
+   "id": "650a038a",
+   "name": "婚礼手捧",
+   "order": 1
+  },
+  {
+   "id": "6250481c",
+   "name": "花盒花篮",
+   "order": 2
+  },
+  {
+   "id": "aab8cf46",
+   "name": "场景布置",
+   "order": 3
+  },
+  {
+   "id": "9972cd28",
+   "name": "创意定制",
+   "order": 4
+  }
+ ],
+ "works": [
+  {
+   "id": "d77db475f0",
+   "title": "红玫瑰格子花束",
+   "desc": "生日、送朋友",
+   "price": "98",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzte4-d40c9cbe.jpg"
+   ],
+   "tags": [
+    "红玫瑰",
+    "复古格纹"
+   ],
+   "hidden": false,
+   "order": 0,
+   "createdAt": "2026-12-04T06:06:59.984Z"
+  },
+  {
+   "id": "db43ad4343",
+   "title": "粉色系花篮",
+   "desc": "月子花篮",
+   "price": "98",
+   "categoryId": "6250481c",
+   "images": [
+    "uploads/mx8kzten-dba4dec3.jpg"
+   ],
+   "tags": [
+    "花篮",
+    "粉色"
+   ],
+   "hidden": false,
+   "order": 1,
+   "createdAt": "2026-12-04T06:07:00.002Z"
+  },
+  {
+   "id": "9c85fc4c65",
+   "title": "花礼果盒",
+   "desc": "",
+   "price": "",
+   "categoryId": "9972cd28",
+   "images": [
+    "uploads/mx8kztf8-b27d8bc6.jpg"
+   ],
+   "tags": [
+    "礼盒",
+    "水果"
+   ],
+   "hidden": false,
+   "order": 2,
+   "createdAt": "2026-12-04T06:07:00.034Z"
+  },
+  {
+   "id": "882787d529",
+   "title": "粉百合花束",
+   "desc": "红色",
+   "price": "68",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kztg1-a404a1a8.jpg"
+   ],
+   "tags": [
+    "百合",
+    "粉色"
+   ],
+   "hidden": false,
+   "order": 3,
+   "createdAt": "2026-12-04T06:07:00.052Z"
+  },
+  {
+   "id": "bf3f9f4f7c",
+   "title": "白绿洋桔梗花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kztgi-9986719c.jpg"
+   ],
+   "tags": [
+    "白绿",
+    "洋桔梗"
+   ],
+   "hidden": false,
+   "order": 4,
+   "createdAt": "2026-12-04T06:07:00.069Z"
+  },
+  {
+   "id": "e094e3784a",
+   "title": "香槟玫瑰花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kztgx-a3e9eff4.jpg"
+   ],
+   "tags": [
+    "香槟玫瑰",
+    "小束"
+   ],
+   "hidden": false,
+   "order": 5,
+   "createdAt": "2026-12-04T06:07:00.084Z"
+  },
+  {
+   "id": "4ccfd68253",
+   "title": "粉玫瑰小花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzthe-be67d663.jpg"
+   ],
+   "tags": [
+    "粉玫瑰",
+    "小束"
+   ],
+   "hidden": false,
+   "order": 6,
+   "createdAt": "2026-12-04T06:07:00.101Z"
+  },
+  {
+   "id": "a58b4b6ee7",
+   "title": "紫色飞燕草花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzthv-737d9128.jpg"
+   ],
+   "tags": [
+    "紫色",
+    "飞燕草"
+   ],
+   "hidden": false,
+   "order": 7,
+   "createdAt": "2026-12-04T06:07:00.117Z"
+  },
+  {
+   "id": "af0973539d",
+   "title": "零食花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "9972cd28",
+   "images": [
+    "uploads/mx8kzti9-76dd558a.jpg"
+   ],
+   "tags": [
+    "零食",
+    "创意"
+   ],
+   "hidden": false,
+   "order": 8,
+   "createdAt": "2026-12-04T06:07:00.132Z"
+  },
+  {
+   "id": "7bdec4649e",
+   "title": "粉紫圆形花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kztip-8b465658.jpg"
+   ],
+   "tags": [
+    "粉紫",
+    "混搭"
+   ],
+   "hidden": false,
+   "order": 9,
+   "createdAt": "2026-12-04T06:07:00.147Z"
+  },
+  {
+   "id": "d6083026c7",
+   "title": "粉白花花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kztj3-0ae20291.jpg"
+   ],
+   "tags": [
+    "粉白",
+    "温柔"
+   ],
+   "hidden": false,
+   "order": 10,
+   "createdAt": "2026-12-04T06:07:00.161Z"
+  },
+  {
+   "id": "f404fa2f15",
+   "title": "蓝白花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kztjk-3eede09e.jpg"
+   ],
+   "tags": [
+    "蓝白",
+    "清新"
+   ],
+   "hidden": false,
+   "order": 11,
+   "createdAt": "2026-12-04T06:07:00.181Z"
+  },
+  {
+   "id": "230fba05c7",
+   "title": "白玫瑰复古花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kztk3-a72b1fea.jpg"
+   ],
+   "tags": [
+    "白玫瑰",
+    "复古"
+   ],
+   "hidden": false,
+   "order": 12,
+   "createdAt": "2026-12-04T06:07:00.198Z"
+  },
+  {
+   "id": "b977a84100",
+   "title": "粉橘花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kztkj-fb3c4419.jpg"
+   ],
+   "tags": [
+    "粉橘",
+    "元气"
+   ],
+   "hidden": false,
+   "order": 13,
+   "createdAt": "2026-12-04T06:07:00.213Z"
+  },
+  {
+   "id": "9bf59e8219",
+   "title": "白绿手扎花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kztl0-d4754172.jpg"
+   ],
+   "tags": [
+    "白绿",
+    "极简"
+   ],
+   "hidden": false,
+   "order": 14,
+   "createdAt": "2026-12-04T06:07:00.230Z"
+  },
+  {
+   "id": "8b14fdb0dc",
+   "title": "粉玫瑰球型花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kztlh-2f00e0ed.jpg"
+   ],
+   "tags": [
+    "粉玫瑰",
+    "球型"
+   ],
+   "hidden": false,
+   "order": 15,
+   "createdAt": "2026-12-04T06:07:00.249Z"
+  },
+  {
+   "id": "90ea92af45",
+   "title": "蓝白混搭花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kztm3-7f6ec1a5.jpg"
+   ],
+   "tags": [
+    "蓝白",
+    "混搭"
+   ],
+   "hidden": false,
+   "order": 16,
+   "createdAt": "2026-12-04T06:07:00.271Z"
+  },
+  {
+   "id": "8789b8715e",
+   "title": "水果花篮",
+   "desc": "",
+   "price": "",
+   "categoryId": "9972cd28",
+   "images": [
+    "uploads/mx8kztmp-6c717b1d.jpg"
+   ],
+   "tags": [
+    "水果",
+    "花篮"
+   ],
+   "hidden": false,
+   "order": 17,
+   "createdAt": "2026-12-04T06:07:00.293Z"
+  },
+  {
+   "id": "9dd85a6116",
+   "title": "紫色系花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kztn7-f93e8a9e.jpg"
+   ],
+   "tags": [
+    "紫色",
+    "混搭"
+   ],
+   "hidden": false,
+   "order": 18,
+   "createdAt": "2026-12-04T06:07:00.310Z"
+  },
+  {
+   "id": "ddbb1eeeab",
+   "title": "粉紫混搭花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kztno-c754902a.jpg"
+   ],
+   "tags": [
+    "粉紫",
+    "混搭"
+   ],
+   "hidden": false,
+   "order": 19,
+   "createdAt": "2026-12-04T06:07:00.328Z"
+  },
+  {
+   "id": "26894b5808",
+   "title": "红粉花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzto5-b49b1b71.jpg"
+   ],
+   "tags": [
+    "红粉",
+    "送恋人"
+   ],
+   "hidden": false,
+   "order": 20,
+   "createdAt": "2026-12-04T06:07:00.344Z"
+  },
+  {
+   "id": "3c80280ce6",
+   "title": "粉百合花束 · 2",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzton-6b4a97f2.jpg"
+   ],
+   "tags": [
+    "百合",
+    "粉色"
+   ],
+   "hidden": false,
+   "order": 21,
+   "createdAt": "2026-12-04T06:07:00.362Z"
+  },
+  {
+   "id": "01bc10c0a4",
+   "title": "蓝粉花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kztp6-cc7429f1.jpg"
+   ],
+   "tags": [
+    "蓝粉",
+    "梦幻"
+   ],
+   "hidden": false,
+   "order": 22,
+   "createdAt": "2026-12-04T06:07:00.381Z"
+  },
+  {
+   "id": "b4026ce109",
+   "title": "白玫瑰桌花",
+   "desc": "",
+   "price": "",
+   "categoryId": "aab8cf46",
+   "images": [
+    "uploads/mx8kztpk-15ba22d8.jpg"
+   ],
+   "tags": [
+    "桌花",
+    "白绿"
+   ],
+   "hidden": false,
+   "order": 23,
+   "createdAt": "2026-12-04T06:07:00.395Z"
+  },
+  {
+   "id": "bb586514b3",
+   "title": "粉白花篮",
+   "desc": "",
+   "price": "",
+   "categoryId": "6250481c",
+   "images": [
+    "uploads/mx8kztq1-7aba526e.jpg"
+   ],
+   "tags": [
+    "花篮",
+    "粉色"
+   ],
+   "hidden": false,
+   "order": 24,
+   "createdAt": "2026-12-04T06:07:00.412Z"
+  },
+  {
+   "id": "4923b3c481",
+   "title": "水果花篮 · 2",
+   "desc": "",
+   "price": "",
+   "categoryId": "9972cd28",
+   "images": [
+    "uploads/mx8kztqg-81ce91e2.jpg"
+   ],
+   "tags": [
+    "水果",
+    "红色"
+   ],
+   "hidden": false,
+   "order": 25,
+   "createdAt": "2026-12-04T06:07:00.427Z"
+  },
+  {
+   "id": "5690d5e295",
+   "title": "蓝绣球花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kztqw-cf0cc61b.jpg"
+   ],
+   "tags": [
+    "绣球",
+    "蓝白"
+   ],
+   "hidden": false,
+   "order": 26,
+   "createdAt": "2026-12-04T06:07:00.443Z"
+  },
+  {
+   "id": "5c5ad9ef38",
+   "title": "雪地蓝绣球花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kztrd-c2b70a4c.jpg"
+   ],
+   "tags": [
+    "绣球",
+    "蓝色"
+   ],
+   "hidden": false,
+   "order": 27,
+   "createdAt": "2026-12-04T06:07:00.460Z"
+  },
+  {
+   "id": "dd8f8c4a77",
+   "title": "粉玫瑰花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kztrt-df364b4c.jpg"
+   ],
+   "tags": [
+    "粉玫瑰",
+    "温柔"
+   ],
+   "hidden": false,
+   "order": 28,
+   "createdAt": "2026-12-04T06:07:00.476Z"
+  },
+  {
+   "id": "b168338594",
+   "title": "紫粉花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kztsa-5e2db333.jpg"
+   ],
+   "tags": [
+    "紫粉",
+    "混搭"
+   ],
+   "hidden": false,
+   "order": 29,
+   "createdAt": "2026-12-04T06:07:00.493Z"
+  },
+  {
+   "id": "760d4be685",
+   "title": "粉玫瑰黑纸花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kztss-e09ff74e.jpg"
+   ],
+   "tags": [
+    "粉玫瑰",
+    "黑色包装"
+   ],
+   "hidden": false,
+   "order": 30,
+   "createdAt": "2026-12-04T06:07:00.511Z"
+  },
+  {
+   "id": "5f39a190b8",
+   "title": "红玫瑰双层花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzttj-50e6403e.jpg"
+   ],
+   "tags": [
+    "红玫瑰",
+    "节日"
+   ],
+   "hidden": false,
+   "order": 31,
+   "createdAt": "2026-12-04T06:07:00.537Z"
+  },
+  {
+   "id": "71682288a0",
+   "title": "紫白花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kztu1-48f208c0.jpg"
+   ],
+   "tags": [
+    "紫白",
+    "优雅"
+   ],
+   "hidden": false,
+   "order": 32,
+   "createdAt": "2026-12-04T06:07:00.556Z"
+  },
+  {
+   "id": "c1a59d5663",
+   "title": "白绿花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kztuj-c12b07e8.jpg"
+   ],
+   "tags": [
+    "白绿",
+    "清新"
+   ],
+   "hidden": false,
+   "order": 33,
+   "createdAt": "2026-12-04T06:07:00.576Z"
+  },
+  {
+   "id": "93bdecf682",
+   "title": "白百合花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kztv2-6b7569e6.jpg"
+   ],
+   "tags": [
+    "百合",
+    "纯白"
+   ],
+   "hidden": false,
+   "order": 34,
+   "createdAt": "2026-12-04T06:07:00.593Z"
+  },
+  {
+   "id": "e853c65d2f",
+   "title": "红粉混搭花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kztvh-6bb0177a.jpg"
+   ],
+   "tags": [
+    "红粉",
+    "混搭"
+   ],
+   "hidden": false,
+   "order": 35,
+   "createdAt": "2026-12-04T06:07:00.608Z"
+  },
+  {
+   "id": "05292e87da",
+   "title": "红色大花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kztvx-5adf0841.jpg"
+   ],
+   "tags": [
+    "红玫瑰",
+    "大束"
+   ],
+   "hidden": false,
+   "order": 36,
+   "createdAt": "2026-12-04T06:07:00.624Z"
+  },
+  {
+   "id": "8606b6ffdf",
+   "title": "黄白花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kztwi-7307da96.jpg"
+   ],
+   "tags": [
+    "黄白",
+    "向日葵"
+   ],
+   "hidden": false,
+   "order": 37,
+   "createdAt": "2026-12-04T06:07:00.645Z"
+  },
+  {
+   "id": "5604b83663",
+   "title": "粉色圆型大花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kztx1-7ab1d57c.jpg"
+   ],
+   "tags": [
+    "粉色",
+    "大束"
+   ],
+   "hidden": false,
+   "order": 38,
+   "createdAt": "2026-12-04T06:07:00.663Z"
+  },
+  {
+   "id": "7532580bbd",
+   "title": "紫粉混搭花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kztxh-ad56e73a.jpg"
+   ],
+   "tags": [
+    "紫粉",
+    "混搭"
+   ],
+   "hidden": false,
+   "order": 39,
+   "createdAt": "2026-12-04T06:07:00.680Z"
+  },
+  {
+   "id": "67a16a8d9d",
+   "title": "粉色圆型花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzty4-fe8958e0.jpg"
+   ],
+   "tags": [
+    "粉色",
+    "混搭"
+   ],
+   "hidden": false,
+   "order": 40,
+   "createdAt": "2026-12-04T06:07:00.702Z"
+  },
+  {
+   "id": "6f3cdf2b8d",
+   "title": "巧克力花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "9972cd28",
+   "images": [
+    "uploads/mx8kztym-b57ed079.jpg"
+   ],
+   "tags": [
+    "巧克力",
+    "创意"
+   ],
+   "hidden": false,
+   "order": 41,
+   "createdAt": "2026-12-04T06:07:00.720Z"
+  },
+  {
+   "id": "19dcf6ab08",
+   "title": "白绿森系花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kztz4-5d32c065.jpg"
+   ],
+   "tags": [
+    "白绿",
+    "森系"
+   ],
+   "hidden": false,
+   "order": 42,
+   "createdAt": "2026-12-04T06:07:00.738Z"
+  },
+  {
+   "id": "904f3e8402",
+   "title": "黄色百合花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kztzn-b4ba3251.jpg"
+   ],
+   "tags": [
+    "百合",
+    "黄色"
+   ],
+   "hidden": false,
+   "order": 43,
+   "createdAt": "2026-12-04T06:07:00.759Z"
+  },
+  {
+   "id": "36a4b7576a",
+   "title": "蓝白清新花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzu03-786038cd.jpg"
+   ],
+   "tags": [
+    "蓝白",
+    "清新"
+   ],
+   "hidden": false,
+   "order": 44,
+   "createdAt": "2026-12-04T06:07:00.775Z"
+  },
+  {
+   "id": "6ab4a64555",
+   "title": "粉紫温柔花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzu0k-521647ce.jpg"
+   ],
+   "tags": [
+    "粉紫",
+    "温柔"
+   ],
+   "hidden": false,
+   "order": 45,
+   "createdAt": "2026-12-04T06:07:00.792Z"
+  },
+  {
+   "id": "8d92dfeb3c",
+   "title": "瓶插桌花",
+   "desc": "",
+   "price": "",
+   "categoryId": "aab8cf46",
+   "images": [
+    "uploads/mx8kzu11-bdce8fab.jpg"
+   ],
+   "tags": [
+    "桌花",
+    "白绿"
+   ],
+   "hidden": false,
+   "order": 46,
+   "createdAt": "2026-12-04T06:07:00.808Z"
+  },
+  {
+   "id": "5b2cd2678f",
+   "title": "粉紫优雅花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzu1u-9422c033.jpg"
+   ],
+   "tags": [
+    "粉紫",
+    "优雅"
+   ],
+   "hidden": false,
+   "order": 47,
+   "createdAt": "2026-12-04T06:07:00.837Z"
+  },
+  {
+   "id": "0814c6b272",
+   "title": "红玫瑰花盒",
+   "desc": "",
+   "price": "",
+   "categoryId": "6250481c",
+   "images": [
+    "uploads/mx8kzu2b-354c098f.jpg"
+   ],
+   "tags": [
+    "红玫瑰",
+    "花盒"
+   ],
+   "hidden": false,
+   "order": 48,
+   "createdAt": "2026-12-04T06:07:00.853Z"
+  },
+  {
+   "id": "0a575cf6f7",
+   "title": "蓝白巧克力花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzu2u-6d83fffb.jpg"
+   ],
+   "tags": [
+    "蓝白",
+    "巧克力"
+   ],
+   "hidden": false,
+   "order": 49,
+   "createdAt": "2026-12-04T06:07:00.872Z"
+  },
+  {
+   "id": "9a4ec7c05d",
+   "title": "白色系花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzu3c-c49644d1.jpg"
+   ],
+   "tags": [
+    "白色",
+    "纯洁"
+   ],
+   "hidden": false,
+   "order": 50,
+   "createdAt": "2026-12-04T06:07:00.892Z"
+  },
+  {
+   "id": "48536b86f9",
+   "title": "白蓝花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzu3t-1cd4d55d.jpg"
+   ],
+   "tags": [
+    "白蓝",
+    "清新"
+   ],
+   "hidden": false,
+   "order": 51,
+   "createdAt": "2026-12-04T06:07:00.908Z"
+  },
+  {
+   "id": "f65bf3c8fc",
+   "title": "粉色混搭花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzu4c-1635b3e5.jpg"
+   ],
+   "tags": [
+    "粉色",
+    "混搭"
+   ],
+   "hidden": false,
+   "order": 52,
+   "createdAt": "2026-12-04T06:07:00.928Z"
+  },
+  {
+   "id": "cb5caa5cf3",
+   "title": "粉白小束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzu4x-7112ed83.jpg"
+   ],
+   "tags": [
+    "粉白",
+    "小束"
+   ],
+   "hidden": false,
+   "order": 53,
+   "createdAt": "2026-12-04T06:07:00.947Z"
+  },
+  {
+   "id": "40b40c4928",
+   "title": "白绿清雅花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzu5c-685f8e35.jpg"
+   ],
+   "tags": [
+    "白绿",
+    "清新"
+   ],
+   "hidden": false,
+   "order": 54,
+   "createdAt": "2026-12-04T06:07:00.963Z"
+  },
+  {
+   "id": "9eee52d5be",
+   "title": "牛皮纸小花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzu5t-99732a81.jpg"
+   ],
+   "tags": [
+    "小束",
+    "牛皮纸"
+   ],
+   "hidden": false,
+   "order": 55,
+   "createdAt": "2026-12-04T06:07:00.980Z"
+  },
+  {
+   "id": "7411fab981",
+   "title": "红玫瑰花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzu6c-c308b792.jpg"
+   ],
+   "tags": [
+    "红玫瑰",
+    "大束"
+   ],
+   "hidden": false,
+   "order": 56,
+   "createdAt": "2026-12-04T06:07:00.998Z"
+  },
+  {
+   "id": "90d92d4ba6",
+   "title": "绿乒乓菊花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzu6s-4f6c16e6.jpg"
+   ],
+   "tags": [
+    "乒乓菊",
+    "绿色"
+   ],
+   "hidden": false,
+   "order": 57,
+   "createdAt": "2026-12-04T06:07:01.015Z"
+  },
+  {
+   "id": "39e5f83ede",
+   "title": "白绿桌花",
+   "desc": "",
+   "price": "",
+   "categoryId": "aab8cf46",
+   "images": [
+    "uploads/mx8kzu79-440bfb48.jpg"
+   ],
+   "tags": [
+    "桌花",
+    "白绿"
+   ],
+   "hidden": false,
+   "order": 58,
+   "createdAt": "2026-12-04T06:07:01.031Z"
+  },
+  {
+   "id": "d80ac1630f",
+   "title": "红玫瑰经典花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzu7p-a274337d.jpg"
+   ],
+   "tags": [
+    "红玫瑰",
+    "送恋人"
+   ],
+   "hidden": false,
+   "order": 59,
+   "createdAt": "2026-12-04T06:07:01.048Z"
+  },
+  {
+   "id": "a001ce51d3",
+   "title": "白绿手提花篮",
+   "desc": "",
+   "price": "",
+   "categoryId": "6250481c",
+   "images": [
+    "uploads/mx8kzu87-62e52c75.jpg"
+   ],
+   "tags": [
+    "花篮",
+    "白绿"
+   ],
+   "hidden": false,
+   "order": 60,
+   "createdAt": "2026-12-04T06:07:01.065Z"
+  },
+  {
+   "id": "584e0c1a54",
+   "title": "粉玫瑰花束 · 2",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzu8n-34293d77.jpg"
+   ],
+   "tags": [
+    "粉玫瑰",
+    "温柔"
+   ],
+   "hidden": false,
+   "order": 61,
+   "createdAt": "2026-12-04T06:07:01.082Z"
+  },
+  {
+   "id": "e6b1ec65f5",
+   "title": "粉白洋牡丹花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzu94-2b861db9.jpg"
+   ],
+   "tags": [
+    "粉白",
+    "洋牡丹"
+   ],
+   "hidden": false,
+   "order": 62,
+   "createdAt": "2026-12-04T06:07:01.098Z"
+  },
+  {
+   "id": "6c8e973ad0",
+   "title": "红粉节日花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzu9k-021a63ff.jpg"
+   ],
+   "tags": [
+    "红粉",
+    "节日"
+   ],
+   "hidden": false,
+   "order": 63,
+   "createdAt": "2026-12-04T06:07:01.115Z"
+  },
+  {
+   "id": "59be1973b6",
+   "title": "红粉双层花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzua4-2bf3217b.jpg"
+   ],
+   "tags": [
+    "红粉",
+    "混搭"
+   ],
+   "hidden": false,
+   "order": 64,
+   "createdAt": "2026-12-04T06:07:01.134Z"
+  },
+  {
+   "id": "1cb6866907",
+   "title": "领证花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "650a038a",
+   "images": [
+    "uploads/mx8kzuap-751e092f.jpg"
+   ],
+   "tags": [
+    "婚礼",
+    "囍"
+   ],
+   "hidden": false,
+   "order": 65,
+   "createdAt": "2026-12-04T06:07:01.157Z"
+  },
+  {
+   "id": "7aec02cac5",
+   "title": "伴娘花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "650a038a",
+   "images": [
+    "uploads/mx8kzub8-23684054.jpg"
+   ],
+   "tags": [
+    "婚礼",
+    "红粉"
+   ],
+   "hidden": false,
+   "order": 66,
+   "createdAt": "2026-12-04T06:07:01.175Z"
+  },
+  {
+   "id": "9bfd3b9aaf",
+   "title": "红粉组合花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzubx-45f81bd5.jpg"
+   ],
+   "tags": [
+    "红粉",
+    "送恋人"
+   ],
+   "hidden": false,
+   "order": 67,
+   "createdAt": "2026-12-04T06:07:01.201Z"
+  },
+  {
+   "id": "4d41c520b8",
+   "title": "白玫瑰街拍花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzuck-b8d6046c.jpg"
+   ],
+   "tags": [
+    "白玫瑰",
+    "街拍"
+   ],
+   "hidden": false,
+   "order": 68,
+   "createdAt": "2026-12-04T06:07:01.225Z"
+  },
+  {
+   "id": "e4fdfdf35a",
+   "title": "粉色康乃馨花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzudb-c73b1aba.jpg"
+   ],
+   "tags": [
+    "康乃馨",
+    "粉色"
+   ],
+   "hidden": false,
+   "order": 69,
+   "createdAt": "2026-12-04T06:07:01.250Z"
+  },
+  {
+   "id": "26c1ce3306",
+   "title": "粉色小花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzudv-42b72b86.jpg"
+   ],
+   "tags": [
+    "粉色",
+    "小束"
+   ],
+   "hidden": false,
+   "order": 70,
+   "createdAt": "2026-12-04T06:07:01.270Z"
+  },
+  {
+   "id": "a289fa3b96",
+   "title": "彩色混搭花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzuei-21005b92.jpg"
+   ],
+   "tags": [
+    "混搭",
+    "明亮"
+   ],
+   "hidden": false,
+   "order": 71,
+   "createdAt": "2026-12-04T06:07:01.295Z"
+  },
+  {
+   "id": "63e3b7dd3e",
+   "title": "红玫瑰蓝色包装",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzuf3-556e8efe.jpg"
+   ],
+   "tags": [
+    "红玫瑰",
+    "蓝色包装"
+   ],
+   "hidden": false,
+   "order": 72,
+   "createdAt": "2026-12-04T06:07:01.313Z"
+  },
+  {
+   "id": "8729b198c6",
+   "title": "红玫瑰生日快乐",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzufl-56f30b69.jpg"
+   ],
+   "tags": [
+    "红玫瑰",
+    "生日"
+   ],
+   "hidden": false,
+   "order": 73,
+   "createdAt": "2026-12-04T06:07:01.332Z"
+  },
+  {
+   "id": "68f67d91c3",
+   "title": "红玫瑰手捧",
+   "desc": "",
+   "price": "",
+   "categoryId": "650a038a",
+   "images": [
+    "uploads/mx8kzug3-72e09853.jpg"
+   ],
+   "tags": [
+    "手捧",
+    "婚礼"
+   ],
+   "hidden": false,
+   "order": 74,
+   "createdAt": "2026-12-04T06:07:01.349Z"
+  },
+  {
+   "id": "9fea6fb941",
+   "title": "红玫瑰蝴蝶兰手捧",
+   "desc": "",
+   "price": "",
+   "categoryId": "650a038a",
+   "images": [
+    "uploads/mx8kzugi-1988934e.jpg"
+   ],
+   "tags": [
+    "手捧",
+    "蝴蝶兰"
+   ],
+   "hidden": false,
+   "order": 75,
+   "createdAt": "2026-12-04T06:07:01.364Z"
+  },
+  {
+   "id": "64500bbe9f",
+   "title": "粉白手捧",
+   "desc": "",
+   "price": "",
+   "categoryId": "650a038a",
+   "images": [
+    "uploads/mx8kzugy-e8634ab8.jpg"
+   ],
+   "tags": [
+    "手捧",
+    "粉白"
+   ],
+   "hidden": false,
+   "order": 76,
+   "createdAt": "2026-12-04T06:07:01.381Z"
+  },
+  {
+   "id": "4772a17fcf",
+   "title": "红粉手捧",
+   "desc": "",
+   "price": "",
+   "categoryId": "650a038a",
+   "images": [
+    "uploads/mx8kzuhh-3257e21d.jpg"
+   ],
+   "tags": [
+    "手捧",
+    "红粉"
+   ],
+   "hidden": false,
+   "order": 77,
+   "createdAt": "2026-12-04T06:07:01.400Z"
+  },
+  {
+   "id": "0fec52763a",
+   "title": "红色胸花",
+   "desc": "",
+   "price": "",
+   "categoryId": "650a038a",
+   "images": [
+    "uploads/mx8kzuhy-95e142d1.jpg"
+   ],
+   "tags": [
+    "胸花",
+    "婚礼"
+   ],
+   "hidden": false,
+   "order": 78,
+   "createdAt": "2026-12-04T06:07:01.417Z"
+  },
+  {
+   "id": "997e21f24f",
+   "title": "红玫瑰囍字手捧",
+   "desc": "",
+   "price": "",
+   "categoryId": "650a038a",
+   "images": [
+    "uploads/mx8kzuih-4600c92c.jpg"
+   ],
+   "tags": [
+    "手捧",
+    "囍"
+   ],
+   "hidden": false,
+   "order": 79,
+   "createdAt": "2026-12-04T06:07:01.436Z"
+  },
+  {
+   "id": "62a8634469",
+   "title": "红粉花束 · 2",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzuj1-1ba3f0a6.jpg"
+   ],
+   "tags": [
+    "红粉",
+    "混搭"
+   ],
+   "hidden": false,
+   "order": 80,
+   "createdAt": "2026-12-04T06:07:01.457Z"
+  },
+  {
+   "id": "0fafda8d0f",
+   "title": "红玫瑰手扎花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzujv-3700a03b.jpg"
+   ],
+   "tags": [
+    "红玫瑰",
+    "经典"
+   ],
+   "hidden": false,
+   "order": 81,
+   "createdAt": "2026-12-04T06:07:01.486Z"
+  },
+  {
+   "id": "b0a3e8daff",
+   "title": "尤加利叶花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzukd-0b4d9bfc.jpg"
+   ],
+   "tags": [
+    "绿植",
+    "尤加利"
+   ],
+   "hidden": false,
+   "order": 82,
+   "createdAt": "2026-12-04T06:07:01.503Z"
+  },
+  {
+   "id": "d1956db691",
+   "title": "芦苇尤加利花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzukx-bb4f2a4d.jpg"
+   ],
+   "tags": [
+    "森系",
+    "芦苇"
+   ],
+   "hidden": false,
+   "order": 83,
+   "createdAt": "2026-12-04T06:07:01.524Z"
+  },
+  {
+   "id": "a49990ba56",
+   "title": "车内花艺布置",
+   "desc": "",
+   "price": "",
+   "categoryId": "aab8cf46",
+   "images": [
+    "uploads/mx8kzuld-a02d7822.jpg"
+   ],
+   "tags": [
+    "车内",
+    "惊喜"
+   ],
+   "hidden": false,
+   "order": 84,
+   "createdAt": "2026-12-04T06:07:01.541Z"
+  },
+  {
+   "id": "d32dcd70b0",
+   "title": "后备箱花艺",
+   "desc": "",
+   "price": "",
+   "categoryId": "aab8cf46",
+   "images": [
+    "uploads/mx8kzulw-603f0ce5.jpg"
+   ],
+   "tags": [
+    "后备箱",
+    "惊喜"
+   ],
+   "hidden": false,
+   "order": 85,
+   "createdAt": "2026-12-04T06:07:01.559Z"
+  },
+  {
+   "id": "4e60d51c77",
+   "title": "蓝色绣球花桶",
+   "desc": "",
+   "price": "",
+   "categoryId": "6250481c",
+   "images": [
+    "uploads/mx8kzumg-a369beb7.jpg"
+   ],
+   "tags": [
+    "花桶",
+    "蓝色"
+   ],
+   "hidden": false,
+   "order": 86,
+   "createdAt": "2026-12-04T06:07:01.579Z"
+  },
+  {
+   "id": "b4b99732e3",
+   "title": "向日葵手提花篮",
+   "desc": "",
+   "price": "",
+   "categoryId": "6250481c",
+   "images": [
+    "uploads/mx8kzumz-43c7a399.jpg"
+   ],
+   "tags": [
+    "花篮",
+    "向日葵"
+   ],
+   "hidden": false,
+   "order": 87,
+   "createdAt": "2026-12-04T06:07:01.598Z"
+  },
+  {
+   "id": "18917277c1",
+   "title": "向日葵花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzunl-a66c5d1b.jpg"
+   ],
+   "tags": [
+    "向日葵",
+    "明亮"
+   ],
+   "hidden": false,
+   "order": 88,
+   "createdAt": "2026-12-04T06:07:01.622Z"
+  },
+  {
+   "id": "abdb0d8a56",
+   "title": "粉向日葵花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzuoa-c3949ef4.jpg"
+   ],
+   "tags": [
+    "向日葵",
+    "粉色"
+   ],
+   "hidden": false,
+   "order": 89,
+   "createdAt": "2026-12-04T06:07:01.645Z"
+  },
+  {
+   "id": "7c5189a452",
+   "title": "向日葵花束 · 2",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzuot-65521612.jpg"
+   ],
+   "tags": [
+    "向日葵",
+    "秋日"
+   ],
+   "hidden": false,
+   "order": 90,
+   "createdAt": "2026-12-04T06:07:01.664Z"
+  },
+  {
+   "id": "2f03585d24",
+   "title": "向日葵小束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzupa-9e82e06f.jpg"
+   ],
+   "tags": [
+    "向日葵",
+    "小束"
+   ],
+   "hidden": false,
+   "order": 91,
+   "createdAt": "2026-12-04T06:07:01.680Z"
+  },
+  {
+   "id": "c5c86be76e",
+   "title": "车内花艺",
+   "desc": "",
+   "price": "",
+   "categoryId": "aab8cf46",
+   "images": [
+    "uploads/mx8kzupt-5ab3d402.jpg"
+   ],
+   "tags": [
+    "车内",
+    "布置"
+   ],
+   "hidden": false,
+   "order": 92,
+   "createdAt": "2026-12-04T06:07:01.700Z"
+  },
+  {
+   "id": "660dd8b35a",
+   "title": "后备箱花盒",
+   "desc": "",
+   "price": "",
+   "categoryId": "aab8cf46",
+   "images": [
+    "uploads/mx8kzuq9-1b33927f.jpg"
+   ],
+   "tags": [
+    "后备箱",
+    "惊喜"
+   ],
+   "hidden": false,
+   "order": 93,
+   "createdAt": "2026-12-04T06:07:01.716Z"
+  },
+  {
+   "id": "d1238c79b4",
+   "title": "红白玫瑰花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzuqs-7a1faa84.jpg"
+   ],
+   "tags": [
+    "白玫瑰",
+    "红玫瑰"
+   ],
+   "hidden": false,
+   "order": 94,
+   "createdAt": "2026-12-04T06:07:01.735Z"
+  },
+  {
+   "id": "a5c7da46b4",
+   "title": "白玫瑰红点缀花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzur8-3b2d295f.jpg"
+   ],
+   "tags": [
+    "白玫瑰",
+    "小束"
+   ],
+   "hidden": false,
+   "order": 95,
+   "createdAt": "2026-12-04T06:07:01.752Z"
+  },
+  {
+   "id": "b910114adf",
+   "title": "蓝黄花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzurt-ff81b2bb.jpg"
+   ],
+   "tags": [
+    "蓝黄",
+    "混搭"
+   ],
+   "hidden": false,
+   "order": 96,
+   "createdAt": "2026-12-04T06:07:01.772Z"
+  },
+  {
+   "id": "308961143e",
+   "title": "森系花桶",
+   "desc": "",
+   "price": "",
+   "categoryId": "6250481c",
+   "images": [
+    "uploads/mx8kzusd-207ce493.jpg"
+   ],
+   "tags": [
+    "花桶",
+    "森系"
+   ],
+   "hidden": false,
+   "order": 97,
+   "createdAt": "2026-12-04T06:07:01.792Z"
+  },
+  {
+   "id": "f012826fc0",
+   "title": "蓝桶花礼",
+   "desc": "",
+   "price": "",
+   "categoryId": "6250481c",
+   "images": [
+    "uploads/mx8kzusv-cc607d68.jpg"
+   ],
+   "tags": [
+    "花桶",
+    "礼物"
+   ],
+   "hidden": false,
+   "order": 98,
+   "createdAt": "2026-12-04T06:07:01.810Z"
+  },
+  {
+   "id": "e3020b309d",
+   "title": "黄白小束",
+   "desc": "",
+   "price": "",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mx8kzutf-2ad1827d.jpg"
+   ],
+   "tags": [
+    "黄色",
+    "小束"
+   ],
+   "hidden": false,
+   "order": 99,
+   "createdAt": "2026-12-04T06:07:01.829Z"
+  },
+  {
+   "id": "bac2f93b00",
+   "title": "蓝色零食花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "9972cd28",
+   "images": [
+    "uploads/mx8vtm5h-2cf38572.jpg"
+   ],
+   "tags": [],
+   "hidden": false,
+   "order": 100,
+   "createdAt": "2026-12-04T11:10:37.069Z"
+  }
+ ]
+}
