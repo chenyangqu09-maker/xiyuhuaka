@@ -1750,6 +1750,52 @@
    "hidden": false,
    "order": 100,
    "createdAt": "2026-12-04T11:10:37.069Z"
+  },
+  {
+   "id": "c7c5441993",
+   "title": "安娜的花园",
+   "desc": "",
+   "price": "128",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mxalyzqq-52f44929.jpg"
+   ],
+   "tags": [],
+   "hidden": false,
+   "order": 101,
+   "createdAt": "2026-12-05T16:10:11.692Z"
+  },
+  {
+   "id": "84fa4fef13",
+   "title": "草莓花篮",
+   "desc": "",
+   "price": "80",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mxam05r7-d22a6abf.jpg"
+   ],
+   "tags": [
+    "水果"
+   ],
+   "hidden": false,
+   "order": 102,
+   "createdAt": "2026-12-05T16:11:12.680Z"
+  },
+  {
+   "id": "55da1160b9",
+   "title": "榴莲花束",
+   "desc": "",
+   "price": "",
+   "categoryId": "9972cd28",
+   "images": [
+    "uploads/mxam0tp7-99bb6a0b.jpg"
+   ],
+   "tags": [
+    "水果"
+   ],
+   "hidden": false,
+   "order": 103,
+   "createdAt": "2026-12-05T16:11:32.661Z"
   }
  ]
 }
