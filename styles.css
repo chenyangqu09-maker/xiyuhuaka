@@ -668,3 +668,24 @@ button.tag { border: none; font-family: inherit; background: none; }
 /* 批量勾选浮在缩略图上，避免挤占标题宽度 */
 .arow { position: relative; }
 .pick { position: absolute; left: 4px; top: 4px; z-index: 3; padding: 2px; background: rgba(251, 249, 244, .92); border-radius: 4px; display: flex; }
+
+/* ---------------------------------------------------- 故事花束 */
+.story-page { padding: 0 0 40px; }
+.story-hero { padding: 22px 22px 0; }
+.story-title { margin: 8px 0 10px; font-family: "Songti SC", "STSong", "SimSun", serif; font-weight: 400; font-size: 44px; letter-spacing: .12em; color: var(--ink); }
+.story-sub { color: #8d8378; font-size: 13px; line-height: 1.8; }
+.story-step { padding: 26px 22px 0; }
+.step-no { font-size: 10px; letter-spacing: .2em; color: #b3a99c; }
+.story-step h3 { margin: 6px 0 14px; font-family: "Songti SC", "STSong", serif; font-weight: 400; font-size: 19px; letter-spacing: .04em; color: var(--ink); }
+.story-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.story-chip { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 9px 13px; border: 1px solid #e4dcd1; background: #fbf9f4; color: #3d3833; font-size: 14px; line-height: 1.2; }
+.story-chip span { font-size: 10px; letter-spacing: .06em; color: #a99f93; }
+.story-chip.on { background: #161310; border-color: #161310; color: #fbf9f4; }
+.story-chip.on span { color: #d3c8ba; }
+.story-budget { margin-top: 12px; }
+.story-summary { margin: 26px 22px 0; padding: 16px 16px 18px; background: #f0eae1; }
+.ss-label { font-size: 10px; letter-spacing: .18em; color: #8d8378; }
+.ss-text { margin-top: 8px; font-family: "Songti SC", "STSong", serif; font-size: 17px; line-height: 1.6; }
+.story-share { margin: 20px 22px 0; width: calc(100% - 44px); }
+.story-note { margin: 12px 22px 0; font-size: 12px; color: #8d8378; line-height: 1.8; }
+.story-reset { margin: 18px 22px 0; color: #8d8378; font-size: 12px; }

@@ -75,6 +75,17 @@ const I = {
 };
 
 /* ---------------------------------------------------------- 状态 */
+function readStory() {
+  try {
+    return Object.assign({ to: '', style: '', size: '', budget: '' }, JSON.parse(localStorage.getItem('fshop.story') || '{}'));
+  } catch (e) {
+    return { to: '', style: '', size: '', budget: '' };
+  }
+}
+
+function saveStory() {
+  try { localStorage.setItem('fshop.story', JSON.stringify(S.story)); } catch (e) { /* ignore */ }
+}
 const S = {
   shop: { name: '花店', slogan: '', intro: '', phone: '', wechat: '', musicTrack: '', musicAuto: false },
   categories: [],
@@ -93,6 +104,7 @@ const S = {
   ready: false,
   detailId: '',
   selected: new Set(),
+  story: readStory(),
 };
 
 /* ---------------------------------------------------------- 请求 */
@@ -508,9 +520,16 @@ function render() {
   app.classList.toggle('has-cta', S.tab === 'wish' && wishN > 0);
   app.innerHTML =
     topbarHTML() +
-    (S.tab === 'home' ? galleryHTML() : S.tab === 'wish' ? wishHTML() : mineHTML()) +
+    (S.tab === 'home'
+      ? galleryHTML()
+      : S.tab === 'story'
+      ? storyHTML()
+      : S.tab === 'wish'
+      ? wishHTML()
+      : mineHTML()) +
     (S.tab === 'wish' && wishN ? wishCtaHTML() : '') +
     tabbarHTML();
+  if (S.tab === 'story') document.title = '鏁呬簨鑺辨潫 路 ' + S.shop.name;
   if (S.tab === 'mine') {
     const ver = $('#ver');
     if (ver) ver.textContent = S.shop.name + ' · 作品集 v1.0';
@@ -530,6 +549,113 @@ function topbarHTML() {
     </div>
   </header>`;
 }
+
+/* ---------------------------------------------------------- 故事花束 */
+const STORY_TO = ['恋人', '家人', '朋友', '自己', '同事', '长辈'];
+const STORY_STYLES = ['奶油色', '复古', '清冷', '热烈', '森系', '极简'];
+const STORY_SIZES = [
+  { v: 'S', t: '小束', d: '一人捧' },
+  { v: 'M', t: '日常', d: '两人抱' },
+  { v: 'L', t: '隆重', d: '生日 / 节日' },
+  { v: 'XL', t: '场景', d: '开业 / 求婚' },
+];
+
+function storyBudgets() {
+  const arr = Array.isArray(S.shop.budgetOptions) ? S.shop.budgetOptions.filter(Boolean) : [];
+  return arr.length ? arr : ['198', '298', '398', '598'];
+}
+
+function storySizeLabel(v) {
+  const s = STORY_SIZES.find((x) => x.v === v);
+  return s ? s.t : '';
+}
+
+function storySummaryText() {
+  const st = S.story;
+  const parts = [];
+  if (st.to) parts.push('送给' + st.to);
+  if (st.style) parts.push(st.style);
+  if (st.size) parts.push(st.size + (storySizeLabel(st.size) ? '（' + storySizeLabel(st.size) + '）' : ''));
+  if (st.budget) parts.push('预算 ¥' + st.budget);
+  return parts.length ? parts.join(' · ') : '还没有选择';
+}
+
+function storyHTML() {
+  const st = S.story;
+  const pick = (k, v, label, desc) => `<button class="story-chip ${st[k] === v ? 'on' : ''}" type="button" data-act="story-pick" data-k="${k}" data-v="${esc(v)}">${esc(label === undefined ? v : label)}${desc ? `<span>${esc(desc)}</span>` : ''}</button>`;
+  const budgets = storyBudgets();
+  return `<main class="story-page">
+    <section class="story-hero">
+      <div class="eyebrow">STORY BOUQUET</div>
+      <h1 class="story-title">故事花束</h1>
+      <p class="story-sub">告诉我这束花要讲的故事，我来配花。</p>
+      <div class="rule"></div>
+    </section>
+
+    <section class="story-step">
+      <div class="step-no">01</div>
+      <h3>这束花送给谁？</h3>
+      <div class="story-chips">${STORY_TO.map((v) => pick('to', v)).join('')}</div>
+    </section>
+
+    <section class="story-step">
+      <div class="step-no">02</div>
+      <h3>喜欢什么风格？</h3>
+      <div class="story-chips">${STORY_STYLES.map((v) => pick('style', v)).join('')}</div>
+    </section>
+
+    <section class="story-step">
+      <div class="step-no">03</div>
+      <h3>花束大小</h3>
+      <div class="story-chips">${STORY_SIZES.map((x) => pick('size', x.v, x.v + ' · ' + x.t, x.d)).join('')}</div>
+    </section>
+
+    <section class="story-step">
+      <div class="step-no">04</div>
+      <h3>预算</h3>
+      <div class="story-chips">${budgets.map((v) => pick('budget', String(v), '¥' + v)).join('')}</div>
+      <input class="input story-budget" id="storyBudget" inputmode="numeric" maxlength="8" value="${budgets.includes(String(st.budget)) ? '' : esc(st.budget)}" placeholder="其他金额，可留空">
+    </section>
+
+    <div class="story-summary" id="storySummary">
+      <div class="ss-label">你的故事花束</div>
+      <div class="ss-text">${esc(storySummaryText())}</div>
+    </div>
+
+    <button class="btn btn-primary btn-block story-share" type="button" data-act="story-share">把故事发给店主</button>
+    <p class="story-note">选好后可以一键分享，或复制文字发店主微信。店主会按你的故事配色、配花。</p>
+    <button class="link-btn story-reset" type="button" data-act="story-reset">清空重选</button>
+  </main>`;
+}
+
+async function shareStory() {
+  const st = S.story;
+  if (!st.to) return toast('先选一下这束花送给谁');
+  if (!st.style) return toast('选一个喜欢的风格');
+  if (!st.size) return toast('选一下花束的大小');
+  const text = '【故事花束】\n' +
+    '送给：' + st.to + '\n' +
+    '风格：' + st.style + '\n' +
+    '大小：' + st.size + (storySizeLabel(st.size) ? '（' + storySizeLabel(st.size) + '）' : '') + '\n' +
+    '预算：' + (st.budget ? '¥' + st.budget : '面议') + '\n' +
+    '—— ' + S.shop.name;
+  if (!STATIC) {
+    try {
+      await api('/api/story', { method: 'POST', body: { to: st.to, style: st.style, size: st.size, budget: st.budget } });
+    } catch (e) { /* ignore */ }
+  }
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: '故事花束 · ' + S.shop.name, text });
+      return;
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;
+    }
+  }
+  await copyText(text);
+  toast('已复制，发给店主微信即可');
+}
+
 
 /* ---------------------------------------------------------- 渲染：作品集 */
 const FACET_GROUPS = [
@@ -894,6 +1020,7 @@ function tabbarHTML() {
     </button>`;
   return `<nav class="tabbar">
     ${tab('home', '作品集', I.grid)}
+    ${tab('story', '故事花束', I.flower)}
     ${tab('wish', '心愿单', I.heart)}
     ${tab('mine', '我的', I.user)}
   </nav>`;
@@ -1224,6 +1351,7 @@ function requestsAdminHTML() {
   return `<div class="panel">${S.requests
     .map((r) => {
       const done = r.status === 'done';
+      const story = r.type === 'story';
       return `<div class="req-card">
         <div class="req-head">
           <span class="req-name">${esc(r.name || '未留名')}</span>
@@ -1258,6 +1386,7 @@ function settingsAdminHTML() {
       ${f('sName', '店名', S.shop.name, '例如：喜遇花咖', 24)}
       ${f('sSlogan', '一句话标语', S.shop.slogan, '把想说的话，交给一束花', 40)}
       ${f('sIntro', '介绍 / 营业信息', S.shop.intro, '提前 2 天预订，同城当日可送', 60)}
+      ${f('sBudget', '故事花束预算档位（逗号分隔）', (S.shop.budgetOptions || []).join(','), '198,298,398,598', 60)}
       <div class="field-row">
         <div class="field"><label>电话</label><input class="input" id="sPhone" value="${esc(S.shop.phone || '')}" maxlength="30" placeholder="方便顾客打给你"></div>
         <div class="field"><label>微信号</label><input class="input" id="sWechat" value="${esc(S.shop.wechat || '')}" maxlength="40" placeholder="用于复制"></div>
@@ -1843,6 +1972,30 @@ document.addEventListener('click', async (e) => {
       case 'music':
         toggleMusic();
         break;
+      case 'story-pick': {
+        const k = el.dataset.k;
+        const v = el.dataset.v;
+        S.story[k] = S.story[k] === v ? '' : v;
+        saveStory();
+        document.querySelectorAll('[data-act="story-pick"][data-k="' + k + '"]').forEach((b) => {
+          b.classList.toggle('on', b.dataset.v === S.story[k]);
+        });
+        if (k === 'budget') {
+          const input = document.getElementById('storyBudget');
+          if (input) input.value = '';
+        }
+        const box = document.getElementById('storySummary');
+        if (box) box.querySelector('.ss-text').textContent = storySummaryText();
+        break;
+      }
+      case 'story-share':
+        await shareStory();
+        break;
+      case 'story-reset':
+        S.story = { to: '', style: '', size: '', budget: '' };
+        saveStory();
+        render();
+        break;
       case 'toggle-music-auto':
         S.shop.musicAuto = !S.shop.musicAuto;
         el.classList.toggle('on', S.shop.musicAuto);
@@ -1976,6 +2129,12 @@ document.addEventListener('input', (e) => {
     S.q = e.target.value;
     clearTimeout(searchTimer);
     searchTimer = setTimeout(refreshList, 120);
+  } else if (e.target && e.target.id === 'storyBudget') {
+    S.story.budget = e.target.value.replace(/[^\d]/g, '').slice(0, 8);
+    saveStory();
+    document.querySelectorAll('[data-act="story-pick"][data-k="budget"]').forEach((b) => b.classList.remove('on'));
+    const box = document.getElementById('storySummary');
+    if (box) box.querySelector('.ss-text').textContent = storySummaryText();
   } else if (e.target && e.target.id === 'adminSearch') {
     S.adminQ = e.target.value;
     const box = document.querySelector('#adminList');
@@ -2012,6 +2171,7 @@ document.addEventListener('submit', async (e) => {
         wechat: $('#sWechat', form).value.trim(),
         musicTrack: $('#sMusic', form).value,
         musicAuto: !!S.shop.musicAuto,
+        budgetOptions: $('#sBudget', form) ? $('#sBudget', form).value : '',
       };
       if (!body.name) return toast('店名不能为空');
       await api('/api/shop', { method: 'POST', body });

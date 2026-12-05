@@ -7,7 +7,13 @@
   "wechat": "xiyuhuaka",
   "cover": "/uploads/demo-2.svg",
   "musicTrack": "random",
-  "musicAuto": true
+  "musicAuto": true,
+  "budgetOptions": [
+   "198",
+   "298",
+   "398",
+   "598"
+  ]
  },
  "categories": [
   {
