@@ -244,9 +244,7 @@ function confirmSheet(opts) {
       <div class="form sheet-body with-head">
         <div class="form-title">${esc(opts.title)}</div>
         <div class="form-sub" style="margin-top:10px;line-height:1.85">${esc(opts.text || '')}</div>
-        <label class="continue-row"><input type="checkbox" id="fContinue"> 保存后继续上传下一件</label>
-
-      <div class="form-actions">
+        <div class="form-actions">
           <button type="button" class="btn btn-block" data-confirm="no">取消</button>
           <button type="button" class="btn ${opts.danger === false ? 'btn-primary' : 'btn-dark'} btn-block" data-confirm="yes">${esc(opts.ok || '确定')}</button>
         </div>
@@ -590,29 +588,26 @@ function storyHTML() {
       <h1 class="story-title">故事花束</h1>
       <p class="story-sub">告诉我这束花要讲的故事，我来配花。</p>
       <div class="rule"></div>
+      <div class="story-botanical" aria-hidden="true">${I.botanical}</div>
     </section>
 
     <section class="story-step">
-      <div class="step-no">01</div>
-      <h3>这束花送给谁？</h3>
+      <div class="step-head"><span class="step-no">01</span><h3>这束花送给谁？</h3></div>
       <div class="story-chips">${STORY_TO.map((v) => pick('to', v)).join('')}</div>
     </section>
 
     <section class="story-step">
-      <div class="step-no">02</div>
-      <h3>喜欢什么风格？</h3>
+      <div class="step-head"><span class="step-no">02</span><h3>喜欢什么风格？</h3></div>
       <div class="story-chips">${STORY_STYLES.map((v) => pick('style', v)).join('')}</div>
     </section>
 
     <section class="story-step">
-      <div class="step-no">03</div>
-      <h3>花束大小</h3>
+      <div class="step-head"><span class="step-no">03</span><h3>花束大小</h3></div>
       <div class="story-chips">${STORY_SIZES.map((x) => pick('size', x.v, x.v + ' · ' + x.t, x.d)).join('')}</div>
     </section>
 
     <section class="story-step">
-      <div class="step-no">04</div>
-      <h3>预算</h3>
+      <div class="step-head"><span class="step-no">04</span><h3>预算</h3></div>
       <div class="story-chips">${budgets.map((v) => pick('budget', String(v), '¥' + v)).join('')}</div>
       <input class="input story-budget" id="storyBudget" inputmode="numeric" maxlength="8" value="${budgets.includes(String(st.budget)) ? '' : esc(st.budget)}" placeholder="其他金额，可留空">
     </section>
@@ -622,7 +617,7 @@ function storyHTML() {
       <div class="ss-text">${esc(storySummaryText())}</div>
     </div>
 
-    <button class="btn btn-primary btn-block story-share" type="button" data-act="story-share">把故事发给店主</button>
+    <button class="btn btn-primary btn-block story-share" type="button" data-act="story-share">把故事发给店主<span class="story-arrow">→</span></button>
     <p class="story-note">选好后可以一键分享，或复制文字发店主微信。店主会按你的故事配色、配花。</p>
     <button class="link-btn story-reset" type="button" data-act="story-reset">清空重选</button>
   </main>`;
@@ -1673,13 +1668,10 @@ function openEditor(work, preset) {
           hidden: draft.hidden,
         },
       });
-      const keep = $('#fContinue', sh) && $('#fContinue', sh).checked;
-      const catVal = $('#fCat', sh).value;
       closeSheet();
       await loadAll();
       render();
       toast(draft.id ? '作品已更新' : '作品已上传');
-      if (keep && !draft.id) setTimeout(() => openEditor(null, { categoryId: catVal }), 420);
     } catch (err) {
       toast(err.message);
       btn.disabled = false;
