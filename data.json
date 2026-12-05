@@ -1796,6 +1796,36 @@
    "hidden": false,
    "order": 103,
    "createdAt": "2026-12-05T16:11:32.661Z"
+  },
+  {
+   "id": "c57e57e80e",
+   "title": "榴莲礼盒",
+   "desc": "",
+   "price": "70",
+   "categoryId": "9972cd28",
+   "images": [
+    "uploads/mxamm8k0-e8386e64.jpg"
+   ],
+   "tags": [
+    "水果"
+   ],
+   "hidden": false,
+   "order": 104,
+   "createdAt": "2026-12-05T16:28:25.492Z"
+  },
+  {
+   "id": "041ed044b2",
+   "title": "99",
+   "desc": "",
+   "price": "328",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mxamo716-889e702c.jpg"
+   ],
+   "tags": [],
+   "hidden": false,
+   "order": 105,
+   "createdAt": "2026-12-05T16:29:45.207Z"
   }
  ]
 }

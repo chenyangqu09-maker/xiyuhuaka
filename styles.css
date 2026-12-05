@@ -643,3 +643,24 @@ button.tag { border: none; font-family: inherit; background: none; }
 .hero h1 { animation: rise .8s .1s cubic-bezier(.2, .7, .2, 1) both; }
 .hero .slogan { animation: rise .8s .2s cubic-bezier(.2, .7, .2, 1) both; }
 .hero .intro { animation: rise .8s .28s cubic-bezier(.2, .7, .2, 1) both; }
+
+/* 图片加载骨架 */
+@keyframes shimmer { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+.thumb:not(.is-loaded) {
+  background: linear-gradient(90deg, #eae4da 25%, #f6f3ee 37%, #eae4da 63%);
+  background-size: 300% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+
+/* 批量操作 / 封面 / 连续上传 */
+.bulkbar { display: flex; align-items: center; gap: 8px; padding: 8px 10px; margin-bottom: 10px; background: #fbf9f4; border: 1px solid #e4dcd1; font-size: 13px; position: sticky; top: 0; z-index: 8; }
+.bulkbar[hidden] { display: none; }
+.bulkbar .bulk-all { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.bulkbar .btn-sm { height: 30px; padding: 0 10px; font-size: 12px; letter-spacing: 0; }
+.bulkbar span { white-space: nowrap; }
+.pick { display: flex; align-items: center; padding-right: 8px; flex: 0 0 auto; }
+.pick input { width: 18px; height: 18px; accent-color: #161310; }
+.imgpick { position: relative; }
+.cover-btn { position: absolute; left: 6px; bottom: 6px; background: rgba(251, 249, 244, .92); color: #161310; border: 0; font-size: 11px; padding: 3px 6px; border-radius: 3px; }
+.continue-row { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; font-size: 14px; color: #3d3833; }
+.continue-row input { width: 18px; height: 18px; accent-color: #161310; }

@@ -91,6 +91,8 @@ const S = {
   q: '',
   facets: new Set(),
   ready: false,
+  detailId: '',
+  selected: new Set(),
 };
 
 /* ---------------------------------------------------------- 请求 */
@@ -164,6 +166,7 @@ function applyBoot(boot) {
 }
 
 async function loadAll() {
+  S.selected.clear();
   const boot = await api('/api/bootstrap');
   applyBoot(boot);
   if (boot.admin) {
@@ -200,6 +203,11 @@ function openSheet(html) {
   return el;
 }
 function closeSheet() {
+  if (S.detailId) {
+    S.detailId = '';
+    setWorkURL('');
+    resetPageMeta();
+  }
   if (!sheetEl) {
     $('#sheet-root').innerHTML = '';
     return;
@@ -224,7 +232,9 @@ function confirmSheet(opts) {
       <div class="form sheet-body with-head">
         <div class="form-title">${esc(opts.title)}</div>
         <div class="form-sub" style="margin-top:10px;line-height:1.85">${esc(opts.text || '')}</div>
-        <div class="form-actions">
+        <label class="continue-row"><input type="checkbox" id="fContinue"> 保存后继续上传下一件</label>
+
+      <div class="form-actions">
           <button type="button" class="btn btn-block" data-confirm="no">取消</button>
           <button type="button" class="btn ${opts.danger === false ? 'btn-primary' : 'btn-dark'} btn-block" data-confirm="yes">${esc(opts.ok || '确定')}</button>
         </div>
@@ -260,9 +270,48 @@ async function copyText(text) {
   }
 }
 
+function setMeta(name, content) {
+  let el = document.querySelector(`meta[property="${name}"]`) || document.querySelector(`meta[name="${name}"]`);
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(name.startsWith('og:') ? 'property' : 'name', name);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content || '');
+}
+
+function setWorkURL(id) {
+  const u = new URL(location.href);
+  if (id) u.searchParams.set('work', id);
+  else u.searchParams.delete('work');
+  history.replaceState({ work: id || null }, '', u.pathname + (u.search || ''));
+}
+
+function updateDetailMeta(w) {
+  document.title = w.title + ' · ' + (S.shop.name || '作品集');
+  const desc = w.desc || S.shop.slogan || '';
+  setMeta('description', desc);
+  setMeta('og:title', document.title);
+  setMeta('og:description', desc);
+  const img = (w.images || [])[0];
+  if (img) setMeta('og:image', new URL(img, location.href).href);
+}
+
+function resetPageMeta() {
+  document.title = (S.shop.name || '作品集') + ' · 作品集';
+  setMeta('description', S.shop.slogan || '');
+  setMeta('og:title', document.title);
+  setMeta('og:description', S.shop.slogan || '');
+}
+
 async function shareApp() {
-  const url = location.origin + '/';
-  const data = { title: S.shop.name + ' · 作品集', text: S.shop.slogan || '来看看我的手作花艺', url };
+  const current = S.detailId ? S.works.find((w) => w.id === S.detailId) : null;
+  const url = current
+    ? location.origin + location.pathname + '?work=' + encodeURIComponent(current.id)
+    : location.origin + '/';
+  const data = current
+    ? { title: current.title + ' · ' + S.shop.name, text: current.desc || S.shop.slogan || '来看看这束花', url }
+    : { title: S.shop.name + ' · 作品集', text: S.shop.slogan || '来看看我的手作花艺', url };
   if (navigator.share) {
     try {
       await navigator.share(data);
@@ -854,6 +903,9 @@ function tabbarHTML() {
 function openDetail(id) {
   const w = S.works.find((x) => x.id === id);
   if (!w) return;
+  S.detailId = w.id;
+  setWorkURL(w.id);
+  updateDetailMeta(w);
   const images = (w.images && w.images.length ? w.images : ['']).filter(Boolean);
   const cat = S.categories.find((c) => c.id === w.categoryId);
   const on = S.wish.has(w.id);
@@ -1066,6 +1118,7 @@ function adminHTML() {
         <div class="a-title">管理后台</div>
         <div class="a-sub">${esc(S.shop.name)}</div>
       </div>
+      <button class="btn btn-sm btn-primary" type="button" data-act="publish" data-label="发布" aria-label="发布到网上" style="margin-right:8px">发布</button>
       <button class="btn btn-sm" type="button" data-act="logout">退出</button>
     </div>
     <div class="segmented">
@@ -1102,6 +1155,7 @@ function adminRowsHTML() {
       const cat = S.categories.find((c) => c.id === w.categoryId);
       const meta = [cat ? cat.name : '未分类', w.price ? '¥' + w.price : '', (w.images || []).length + ' 图'].filter(Boolean).join(' · ');
       return `<div class="arow">
+            <label class="pick"><input type="checkbox" data-select="${w.id}" ${S.selected.has(w.id) ? 'checked' : ''}></label>
             <img src="${esc(thumbOf((w.images || [])[0] || ''))}" alt="" loading="lazy">
             <div class="a-main">
               <div class="a-name" style="${w.hidden ? 'opacity:.5' : ''}">${esc(w.title)}</div>
@@ -1123,7 +1177,15 @@ function adminRowsHTML() {
 }
 
 function worksAdminHTML() {
-  return `<div class="admin-search">
+  return `<div class="bulkbar" id="bulkBar" ${S.selected.size ? '' : 'hidden'}>
+      <label class="bulk-all"><input type="checkbox" id="bulkAll"> 全选</label>
+      <span id="bulkCount">已选 ${S.selected.size} 件</span>
+      <span style="flex:1"></span>
+      <button class="btn btn-sm" type="button" data-act="bulk-hide">隐藏</button>
+      <button class="btn btn-sm" type="button" data-act="bulk-show">显示</button>
+      <button class="btn btn-sm" type="button" data-act="bulk-del">删除</button>
+    </div>
+    <div class="admin-search">
       <input class="input" id="adminSearch" value="${esc(S.adminQ)}" placeholder="搜作品名、标签或分类（共 ${S.works.length} 件）" autocomplete="off">
     </div>
     <div class="panel" id="adminList">${adminRowsHTML()}</div>
@@ -1228,7 +1290,7 @@ function settingsAdminHTML() {
     <div class="panel" style="margin-top:12px;padding:14px">
       <div class="form-title" style="font-size:16px">发布到网上</div>
       <div class="form-sub">把当前作品打包上传到 GitHub Pages。手机上点一下即可，电脑需要开着。</div>
-      <button class="btn btn-primary btn-block btn-sm" type="button" data-act="publish" style="margin-top:12px">立即发布</button>
+      <button class="btn btn-primary btn-block btn-sm" type="button" data-act="publish" data-label="立即发布" style="margin-top:12px">立即发布</button>
       <div id="publishState" class="form-sub" style="margin-top:9px;line-height:1.7"></div>
     </div>
 
@@ -1246,7 +1308,7 @@ function settingsAdminHTML() {
 }
 
 /* ---------------------------------------------------------- 发布到网上 */
-async function publishSite() {
+async function publishSite(btn) {
   const yes = await confirmSheet({
     title: '发布到网上？',
     text: '会把当前作品打包上传到 GitHub Pages，约 1–3 分钟，电脑需要开着。',
@@ -1256,13 +1318,18 @@ async function publishSite() {
   try {
     await api('/api/publish', { method: 'POST' });
     toast('开始发布…');
-    pollPublish();
+    if (btn) {
+      btn.dataset.label = btn.dataset.label || btn.textContent;
+      btn.disabled = true;
+      btn.textContent = '发布中…';
+    }
+    pollPublish(btn);
   } catch (err) {
     toast(err.message || '发布失败');
   }
 }
 
-async function pollPublish() {
+async function pollPublish(btn) {
   try {
     const st = await api('/api/publish/status');
     const el = document.getElementById('publishState');
@@ -1270,12 +1337,43 @@ async function pollPublish() {
       el.textContent = st.running ? '发布中…（约 1–3 分钟）' : (st.ok ? '已发布：' + st.url : '发布失败，请重试');
     }
     if (st.running) {
-      setTimeout(pollPublish, 2000);
+      setTimeout(() => pollPublish(btn), 2000);
       return;
+    }
+    if (btn && btn.isConnected) {
+      btn.disabled = false;
+      btn.textContent = btn.dataset.label || '发布';
     }
     toast(st.ok ? '已发布到线上' : '发布失败，请看电脑窗口日志');
   } catch (e) {
     setTimeout(pollPublish, 3000);
+  }
+}
+
+async function bulkAction(action) {
+  const ids = [...S.selected];
+  if (!ids.length) return;
+  if (action === 'delete') {
+    const yes = await confirmSheet({ title: '删除选中的作品？', text: '共 ' + ids.length + ' 件，删除后无法恢复。', ok: '删除' });
+    if (!yes) return;
+  }
+  await api('/api/works/bulk', { method: 'POST', body: { ids, action } });
+  S.selected.clear();
+  await loadAll();
+  render();
+  toast(action === 'delete' ? '已删除' : action === 'hide' ? '已隐藏' : '已显示');
+}
+
+function updateBulkBar() {
+  const bar = document.getElementById('bulkBar');
+  if (!bar) return;
+  bar.hidden = S.selected.size === 0;
+  const c = document.getElementById('bulkCount');
+  if (c) c.textContent = '已选 ' + S.selected.size + ' 件';
+  const all = document.getElementById('bulkAll');
+  if (all) {
+    const list = S.works.filter(adminWorkMatches);
+    all.checked = S.selected.size > 0 && S.selected.size === list.length;
   }
 }
 
@@ -1285,7 +1383,9 @@ function pickerHTML(draft) {
     .map(
       (src, i) => `<div class="imgpick">
         <img src="${esc(src)}" alt="">
-        ${i === 0 ? '<span class="cover-tag">封面</span>' : ''}
+        ${i === 0
+          ? '<span class="cover-tag">封面</span>'
+          : `<button type="button" class="cover-btn" data-img="cover" data-i="${i}" aria-label="设为封面">设为封面</button>`}
         <button type="button" class="x" data-img="del" data-i="${i}" aria-label="删除这张">✕</button>
         ${
           draft.images.length > 1
@@ -1305,13 +1405,13 @@ function pickerHTML(draft) {
   }</div>`;
 }
 
-function openEditor(work) {
+function openEditor(work, preset) {
   const draft = {
     id: work ? work.id : '',
     images: work ? (work.images || []).slice() : [],
     hidden: work ? !!work.hidden : false,
   };
-  const defaultCat = work ? work.categoryId : S.categories[0] ? S.categories[0].id : '';
+  const defaultCat = work ? work.categoryId : (preset && preset.categoryId) || (S.categories[0] ? S.categories[0].id : '');
   const catOptions =
     `<option value="">未分类</option>` +
     S.categories
@@ -1377,6 +1477,10 @@ function openEditor(work) {
     const i = Number(b.dataset.i);
     const kind = b.dataset.img;
     if (kind === 'del') draft.images.splice(i, 1);
+    if (kind === 'cover' && i > 0) {
+      const [img] = draft.images.splice(i, 1);
+      draft.images.unshift(img);
+    }
     if (kind === 'left' && i > 0) [draft.images[i - 1], draft.images[i]] = [draft.images[i], draft.images[i - 1]];
     if (kind === 'right' && i < draft.images.length - 1)
       [draft.images[i + 1], draft.images[i]] = [draft.images[i], draft.images[i + 1]];
@@ -1405,8 +1509,9 @@ function openEditor(work) {
       }
       toast('正在处理图片…');
       try {
-        const dataUrl = await compressImage(f);
-        const up = await api('/api/upload', { method: 'POST', body: { dataUrl } });
+        const dataUrl = await compressImage(f, 1600, 0.86);
+        const thumbUrl = await compressImage(f, 480, 0.78);
+        const up = await api('/api/upload', { method: 'POST', body: { dataUrl, thumbUrl } });
         draft.images.push(up.url);
         added++;
         refreshPicker();
@@ -1439,10 +1544,13 @@ function openEditor(work) {
           hidden: draft.hidden,
         },
       });
+      const keep = $('#fContinue', sh) && $('#fContinue', sh).checked;
+      const catVal = $('#fCat', sh).value;
       closeSheet();
       await loadAll();
       render();
       toast(draft.id ? '作品已更新' : '作品已上传');
+      if (keep && !draft.id) setTimeout(() => openEditor(null, { categoryId: catVal }), 420);
     } catch (err) {
       toast(err.message);
       btn.disabled = false;
@@ -1470,11 +1578,11 @@ function loadImage(src) {
   });
 }
 
-async function compressImage(file) {
+async function compressImage(file, max, quality) {
   const raw = await readFileAsDataURL(file);
   const img = await loadImage(raw);
-  const max = 1600;
-  const scale = Math.min(1, max / Math.max(img.width || 1, img.height || 1));
+  const limit = max || 1600;
+  const scale = Math.min(1, limit / Math.max(img.width || 1, img.height || 1));
   const w = Math.max(1, Math.round((img.width || 1) * scale));
   const h = Math.max(1, Math.round((img.height || 1) * scale));
   const canvas = document.createElement('canvas');
@@ -1484,7 +1592,7 @@ async function compressImage(file) {
   ctx.fillStyle = '#fff';
   ctx.fillRect(0, 0, w, h);
   ctx.drawImage(img, 0, 0, w, h);
-  return canvas.toDataURL('image/jpeg', 0.86);
+  return canvas.toDataURL('image/jpeg', quality || 0.86);
 }
 
 /* ---------------------------------------------------------- 分类操作 */
@@ -1648,6 +1756,20 @@ function enterAdmin() {
   window.scrollTo(0, 0);
 }
 
+/* ---------------------------------------------------------- 图片兜底 */
+const IMG_FALLBACK = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'><rect width='300' height='400' fill='#eae4da'/><text x='150' y='215' font-size='44' text-anchor='middle' fill='#b3a99c'>❀</text></svg>");
+document.addEventListener('error', (e) => {
+  const img = e.target;
+  if (!img || img.tagName !== 'IMG' || img.dataset.fallback) return;
+  img.dataset.fallback = '1';
+  img.classList.add('is-loaded');
+  img.src = IMG_FALLBACK;
+}, true);
+document.addEventListener('load', (e) => {
+  const img = e.target;
+  if (img && img.tagName === 'IMG') img.classList.add('is-loaded');
+}, true);
+
 /* ---------------------------------------------------------- 全局事件 */
 document.addEventListener('click', async (e) => {
   const el = e.target.closest('[data-act]');
@@ -1757,6 +1879,7 @@ document.addEventListener('click', async (e) => {
         break;
       case 'admin-tab':
         S.adminTab = el.dataset.tab;
+        S.selected.clear();
         render();
         break;
       case 'new-work':
@@ -1809,7 +1932,16 @@ document.addEventListener('click', async (e) => {
         $('#importFile') && $('#importFile').click();
         break;
       case 'publish':
-        await publishSite();
+        await publishSite(el);
+        break;
+      case 'bulk-hide':
+        await bulkAction('hide');
+        break;
+      case 'bulk-show':
+        await bulkAction('show');
+        break;
+      case 'bulk-del':
+        await bulkAction('delete');
         break;
       default:
         break;
@@ -1820,6 +1952,25 @@ document.addEventListener('click', async (e) => {
 });
 
 let searchTimer = null;
+document.addEventListener('change', (e) => {
+  if (e.target && e.target.id === 'bulkAll') {
+    const list = S.works.filter(adminWorkMatches);
+    if (e.target.checked) list.forEach((w) => S.selected.add(w.id));
+    else S.selected.clear();
+    document.querySelectorAll('[data-select]').forEach((cb) => {
+      cb.checked = S.selected.has(cb.dataset.select);
+    });
+    updateBulkBar();
+    return;
+  }
+  const cb = e.target && e.target.closest && e.target.closest('[data-select]');
+  if (cb) {
+    if (cb.checked) S.selected.add(cb.dataset.select);
+    else S.selected.delete(cb.dataset.select);
+    updateBulkBar();
+  }
+});
+
 document.addEventListener('input', (e) => {
   if (e.target && e.target.id === 'searchInput') {
     S.q = e.target.value;
@@ -1912,6 +2063,8 @@ document.addEventListener('change', async (e) => {
     await loadAll();
     render();
     musicBoot();
+    const deepWork = new URLSearchParams(location.search).get('work');
+    if (deepWork && S.works.some((w) => w.id === deepWork)) openDetail(deepWork);
   } catch (e) {
     $('#app').innerHTML = `<div class="empty" style="padding-top:34vh">
       <h3>花店暂时没开门</h3>
