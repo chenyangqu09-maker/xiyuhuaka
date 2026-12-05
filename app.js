@@ -1226,6 +1226,13 @@ function settingsAdminHTML() {
     </form>
 
     <div class="panel" style="margin-top:12px;padding:14px">
+      <div class="form-title" style="font-size:16px">发布到网上</div>
+      <div class="form-sub">把当前作品打包上传到 GitHub Pages。手机上点一下即可，电脑需要开着。</div>
+      <button class="btn btn-primary btn-block btn-sm" type="button" data-act="publish" style="margin-top:12px">立即发布</button>
+      <div id="publishState" class="form-sub" style="margin-top:9px;line-height:1.7"></div>
+    </div>
+
+    <div class="panel" style="margin-top:12px;padding:14px">
       <div class="form-title" style="font-size:16px">数据备份</div>
       <div class="form-sub">作品信息存成一个小文件，换电脑时可以还原。</div>
       <div style="display:flex;gap:9px;margin-top:14px">
@@ -1236,6 +1243,40 @@ function settingsAdminHTML() {
     </div>
 
     <p class="admin-note">提示：作品图片会自动压缩后存在本机，不需要网盘；顾客的清单也只保存在这里。</p>`;
+}
+
+/* ---------------------------------------------------------- 发布到网上 */
+async function publishSite() {
+  const yes = await confirmSheet({
+    title: '发布到网上？',
+    text: '会把当前作品打包上传到 GitHub Pages，约 1–3 分钟，电脑需要开着。',
+    ok: '开始发布',
+  });
+  if (!yes) return;
+  try {
+    await api('/api/publish', { method: 'POST' });
+    toast('开始发布…');
+    pollPublish();
+  } catch (err) {
+    toast(err.message || '发布失败');
+  }
+}
+
+async function pollPublish() {
+  try {
+    const st = await api('/api/publish/status');
+    const el = document.getElementById('publishState');
+    if (el) {
+      el.textContent = st.running ? '发布中…（约 1–3 分钟）' : (st.ok ? '已发布：' + st.url : '发布失败，请重试');
+    }
+    if (st.running) {
+      setTimeout(pollPublish, 2000);
+      return;
+    }
+    toast(st.ok ? '已发布到线上' : '发布失败，请看电脑窗口日志');
+  } catch (e) {
+    setTimeout(pollPublish, 3000);
+  }
 }
 
 /* ---------------------------------------------------------- 编辑作品 */
@@ -1766,6 +1807,9 @@ document.addEventListener('click', async (e) => {
         break;
       case 'import':
         $('#importFile') && $('#importFile').click();
+        break;
+      case 'publish':
+        await publishSite();
         break;
       default:
         break;
