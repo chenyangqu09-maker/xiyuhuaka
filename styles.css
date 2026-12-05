@@ -664,3 +664,7 @@ button.tag { border: none; font-family: inherit; background: none; }
 .cover-btn { position: absolute; left: 6px; bottom: 6px; background: rgba(251, 249, 244, .92); color: #161310; border: 0; font-size: 11px; padding: 3px 6px; border-radius: 3px; }
 .continue-row { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; font-size: 14px; color: #3d3833; }
 .continue-row input { width: 18px; height: 18px; accent-color: #161310; }
+
+/* 批量勾选浮在缩略图上，避免挤占标题宽度 */
+.arow { position: relative; }
+.pick { position: absolute; left: 4px; top: 4px; z-index: 3; padding: 2px; background: rgba(251, 249, 244, .92); border-radius: 4px; display: flex; }
