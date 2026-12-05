@@ -718,12 +718,20 @@ function openFilter() {
     </div>`);
 }
 
+function thumbOf(src) {
+  if (!src) return '';
+  if (!/\.(jpe?g|png)(\?|$)/i.test(src)) return src;
+  if (/\/uploads\//.test(src)) return src.replace(/\/uploads\//, '/uploads/thumbs/');
+  if (/^uploads\//.test(src)) return src.replace(/^uploads\//, 'uploads/thumbs/');
+  return src;
+}
+
 function cardHTML(w) {
   const wished = S.wish.has(w.id);
   const tags = (w.tags || []).slice(0, 2).map((t) => `<span class="tag">${esc(t)}</span>`).join('');
   return `<article class="card ${w.hidden ? 'off' : ''}" data-act="work" data-id="${w.id}" tabindex="0" role="button" aria-label="${esc(w.title)}">
     <div class="thumb-wrap">
-      <img class="thumb" src="${esc((w.images || [])[0] || '')}" alt="${esc(w.title)}" loading="lazy">
+      <img class="thumb" src="${esc(thumbOf((w.images || [])[0] || ''))}" alt="${esc(w.title)}" loading="lazy" decoding="async">
       ${w.hidden ? '<span class="pin">已隐藏</span>' : ''}
       ${wished ? `<span class="wished">${I.heartFill}</span>` : ''}
     </div>
@@ -760,7 +768,7 @@ function wishHTML() {
     `<div class="wish-list">${items
       .map(
         (w) => `<div class="wish-item">
-          <img src="${esc((w.images || [])[0] || '')}" alt="" data-act="work" data-id="${w.id}">
+          <img src="${esc(thumbOf((w.images || [])[0] || ''))}" alt="" data-act="work" data-id="${w.id}" loading="lazy">
           <div class="w-main" data-act="work" data-id="${w.id}">
             <div class="w-name">${esc(w.title)}</div>
             ${w.price ? `<div class="w-price">${priceHTML(w.price)}</div>` : ''}
@@ -770,14 +778,14 @@ function wishHTML() {
         </div>`
       )
       .join('')}</div>
-    <div class="wish-note">共 ${items.length} 件 · 提交后店主会收到这份清单，方便提前准备花材。价格与档期以店主确认为准。</div>`
+    <div class="wish-note">共 ${items.length} 件 · ${STATIC ? '点下方「生成清单」，复制后发给店主微信，她会按清单留花材。' : '提交后店主会收到这份清单，方便提前准备花材。'}价格与档期以店主确认为准。</div>`
   );
 }
 
 function wishCtaHTML() {
   return `<div class="fixed-actions"><div class="inner">
     <button class="btn btn-block" type="button" data-act="tab" data-tab="home">继续挑</button>
-    <button class="btn btn-primary btn-block" type="button" data-act="request">发送心愿单</button>
+    <button class="btn btn-primary btn-block" type="button" data-act="request">${STATIC ? '生成心愿单' : '发送心愿单'}</button>
   </div></div>`;
 }
 
@@ -905,18 +913,18 @@ function openRequest() {
   const html = `
     <div class="sheet-head">
       <button type="button" data-act="close" aria-label="返回">${I.close}</button>
-      <span class="title">发送心愿单</span>
+      <span class="title">${STATIC ? '生成心愿单' : '发送心愿单'}</span>
       <span style="width:34px"></span>
     </div>
     <form class="form sheet-body with-head" id="reqForm">
-      <div class="form-title">把清单发给店主</div>
+      <div class="form-title">${STATIC ? '把心愿整理成清单' : '把清单发给店主'}</div>
       <div class="form-sub">留下联系方式，店主会尽快确认花材与档期。</div>
 
       <div class="panel" style="margin-top:16px;padding:12px 13px">
         ${items
           .map(
             (w) => `<div style="display:flex;gap:9px;align-items:center;padding:5px 0">
-              <img src="${esc((w.images || [])[0] || '')}" alt="" style="width:34px;height:42px;object-fit:cover;border-radius:6px">
+              <img src="${esc(thumbOf((w.images || [])[0] || ''))}" alt="" style="width:34px;height:42px;object-fit:cover;border-radius:6px" loading="lazy">
               <span style="flex:1;font-size:12.5px">${esc(w.title)}</span>
               <span style="font-size:11.5px;color:var(--ink)">${w.price ? '¥' + esc(w.price) : ''}</span>
             </div>`
@@ -936,7 +944,7 @@ function openRequest() {
       <div class="field"><label>想说的话（选填）</label><textarea class="textarea" id="rNote" maxlength="200" placeholder="送给谁、喜欢的颜色、预算范围…"></textarea></div>
       <div class="form-actions">
         <button type="button" class="btn btn-block" data-act="close">再想想</button>
-        <button type="submit" class="btn btn-primary btn-block">发给店主</button>
+        <button type="submit" class="btn btn-primary btn-block">${STATIC ? '生成清单' : '发给店主'}</button>
       </div>
     </form>`;
 
@@ -1094,7 +1102,7 @@ function adminRowsHTML() {
       const cat = S.categories.find((c) => c.id === w.categoryId);
       const meta = [cat ? cat.name : '未分类', w.price ? '¥' + w.price : '', (w.images || []).length + ' 图'].filter(Boolean).join(' · ');
       return `<div class="arow">
-            <img src="${esc((w.images || [])[0] || '')}" alt="">
+            <img src="${esc(thumbOf((w.images || [])[0] || ''))}" alt="" loading="lazy">
             <div class="a-main">
               <div class="a-name" style="${w.hidden ? 'opacity:.5' : ''}">${esc(w.title)}</div>
               <div class="a-meta">${esc(meta)}${w.hidden ? ' · 已隐藏' : ''}</div>
@@ -1164,7 +1172,7 @@ function requestsAdminHTML() {
         <div class="req-items">
           ${(r.items || [])
             .map(
-              (it) => `<span class="req-item"><img src="${esc(it.image || '')}" alt="">${esc(it.title)}${it.price ? ' ¥' + esc(it.price) : ''}</span>`
+              (it) => `<span class="req-item"><img src="${esc(thumbOf(it.image || ''))}" alt="">${esc(it.title)}${it.price ? ' ¥' + esc(it.price) : ''}</span>`
             )
             .join('')}
         </div>
@@ -1577,7 +1585,7 @@ function openHelp() {
 
       <div class="panel" style="margin-top:16px;padding:14px 16px;font-size:12.5px;line-height:1.9;color:#6b5a51">
         <p style="margin:0 0 10px"><b style="font-family:var(--serif)">店主</b></p>
-        <p style="margin:0 0 8px">① 在「我的 → 店主管理」输入管理口令（初始是 8888）进入后台。</p>
+        <p style="margin:0 0 8px">${STATIC ? '① 这是线上展示版，作品由店主在店里电脑上更新。' : '① 在「我的 → 店主管理」输入管理口令（初始是 8888）进入后台。'}</p>
         <p style="margin:0 0 8px">② 「作品」里上传图片、写名字与介绍；「分类」里新建或改名（例如：花束、婚礼）。</p>
         <p style="margin:0 0 8px">③ 把网址发给顾客，或在微信里分享。顾客挑好的作品会出现在「顾客清单」。</p>
         <p style="margin:12px 0 10px"><b style="font-family:var(--serif)">顾客</b></p>
