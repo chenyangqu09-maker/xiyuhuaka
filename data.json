@@ -19,27 +19,32 @@
   {
    "id": "ae4c8b4c",
    "name": "花束",
-   "order": 0
+   "order": 1
   },
   {
    "id": "650a038a",
    "name": "婚礼手捧",
-   "order": 1
+   "order": 2
   },
   {
    "id": "6250481c",
    "name": "花盒花篮",
-   "order": 2
+   "order": 3
   },
   {
    "id": "aab8cf46",
    "name": "场景布置",
-   "order": 3
+   "order": 4
   },
   {
    "id": "9972cd28",
    "name": "创意定制",
-   "order": 4
+   "order": 5
+  },
+  {
+   "id": "2f870ca8",
+   "name": "主推热卖",
+   "order": 0
   }
  ],
  "works": [
@@ -48,7 +53,7 @@
    "title": "红玫瑰格子花束",
    "desc": "生日、送朋友",
    "price": "98",
-   "categoryId": "ae4c8b4c",
+   "categoryId": "2f870ca8",
    "images": [
     "uploads/mx8kzte4-d40c9cbe.jpg"
    ],
@@ -354,7 +359,7 @@
    "title": "紫色系花束",
    "desc": "",
    "price": "120",
-   "categoryId": "ae4c8b4c",
+   "categoryId": "2f870ca8",
    "images": [
     "uploads/mx8kztn7-f93e8a9e.jpg"
    ],
@@ -405,7 +410,7 @@
    "title": "粉百合花束 · 2",
    "desc": "酷皮（小包子）",
    "price": "128",
-   "categoryId": "ae4c8b4c",
+   "categoryId": "2f870ca8",
    "images": [
     "uploads/mx8kzton-6b4a97f2.jpg"
    ],
@@ -490,9 +495,10 @@
    "title": "蓝绣球花束",
    "desc": "蓝绣球，坦尼克",
    "price": "98",
-   "categoryId": "ae4c8b4c",
+   "categoryId": "2f870ca8",
    "images": [
-    "uploads/mx8kztqw-cf0cc61b.jpg"
+    "uploads/mx8kztqw-cf0cc61b.jpg",
+    "uploads/mxcvyhnn-3275101c.jpg"
    ],
    "tags": [
     "绣球",
@@ -501,23 +507,6 @@
    "hidden": false,
    "order": 26,
    "createdAt": "2026-12-04T06:07:00.443Z"
-  },
-  {
-   "id": "5c5ad9ef38",
-   "title": "雪地蓝绣球花束",
-   "desc": "",
-   "price": "",
-   "categoryId": "ae4c8b4c",
-   "images": [
-    "uploads/mx8kztrd-c2b70a4c.jpg"
-   ],
-   "tags": [
-    "绣球",
-    "蓝色"
-   ],
-   "hidden": false,
-   "order": 27,
-   "createdAt": "2026-12-04T06:07:00.460Z"
   },
   {
    "id": "dd8f8c4a77",
@@ -592,7 +581,7 @@
    "title": "紫白花束",
    "desc": "",
    "price": "128",
-   "categoryId": "ae4c8b4c",
+   "categoryId": "2f870ca8",
    "images": [
     "uploads/mx8kztu1-48f208c0.jpg"
    ],
@@ -609,7 +598,7 @@
    "title": "白绿花束",
    "desc": "",
    "price": "88",
-   "categoryId": "ae4c8b4c",
+   "categoryId": "2f870ca8",
    "images": [
     "uploads/mx8kztuj-c12b07e8.jpg"
    ],
@@ -626,7 +615,7 @@
    "title": "白百合花束",
    "desc": "",
    "price": "98",
-   "categoryId": "ae4c8b4c",
+   "categoryId": "2f870ca8",
    "images": [
     "uploads/mx8kztv2-6b7569e6.jpg"
    ],
@@ -795,7 +784,7 @@
    "title": "蓝白清新花束",
    "desc": "",
    "price": "120",
-   "categoryId": "ae4c8b4c",
+   "categoryId": "2f870ca8",
    "images": [
     "uploads/mx8kzu03-786038cd.jpg"
    ],
@@ -1793,6 +1782,35 @@
    "hidden": false,
    "order": 105,
    "createdAt": "2026-12-05T16:29:45.207Z"
+  },
+  {
+   "id": "feed18047d",
+   "title": "暗夜玫瑰",
+   "desc": "红蕾丝，爱心，仪式感",
+   "price": "158",
+   "categoryId": "2f870ca8",
+   "images": [
+    "uploads/mxcvu5ik-6874087b.jpg"
+   ],
+   "tags": [],
+   "hidden": false,
+   "order": 106,
+   "createdAt": "2026-12-07T06:22:18.827Z"
+  },
+  {
+   "id": "292ce531af",
+   "title": "粉白爱恋",
+   "desc": "仙子，华沙，郁金香",
+   "price": "168",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mxcvv7vd-91dc397a.jpg",
+    "uploads/mxcvv7y0-f5d597fc.jpg"
+   ],
+   "tags": [],
+   "hidden": false,
+   "order": 107,
+   "createdAt": "2026-12-07T06:23:01.070Z"
   }
  ]
 }
