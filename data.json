@@ -1369,8 +1369,8 @@
   {
    "id": "0fec52763a",
    "title": "红色胸花",
-   "desc": "",
-   "price": "",
+   "desc": "红玫瑰，蝴蝶兰，红豆，红掌",
+   "price": "150",
    "categoryId": "650a038a",
    "images": [
     "uploads/mx8kzuhy-95e142d1.jpg"
@@ -1387,7 +1387,7 @@
    "id": "997e21f24f",
    "title": "红玫瑰囍字手捧",
    "desc": "",
-   "price": "",
+   "price": "98",
    "categoryId": "650a038a",
    "images": [
     "uploads/mx8kzuih-4600c92c.jpg"
@@ -1404,7 +1404,7 @@
    "id": "62a8634469",
    "title": "红粉花束 · 2",
    "desc": "",
-   "price": "",
+   "price": "98",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kzuj1-1ba3f0a6.jpg"
@@ -1421,14 +1421,13 @@
    "id": "0fafda8d0f",
    "title": "红玫瑰手扎花束",
    "desc": "",
-   "price": "",
+   "price": "98",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kzujv-3700a03b.jpg"
    ],
    "tags": [
-    "红玫瑰",
-    "经典"
+    "红蕾丝经典"
    ],
    "hidden": false,
    "order": 81,
@@ -1436,16 +1435,15 @@
   },
   {
    "id": "b0a3e8daff",
-   "title": "尤加利叶花束",
+   "title": "拉拉秧花束",
    "desc": "",
-   "price": "",
-   "categoryId": "ae4c8b4c",
+   "price": "78",
+   "categoryId": "9972cd28",
    "images": [
     "uploads/mx8kzukd-0b4d9bfc.jpg"
    ],
    "tags": [
-    "绿植",
-    "尤加利"
+    "绿植"
    ],
    "hidden": false,
    "order": 82,
@@ -1472,7 +1470,7 @@
    "id": "a49990ba56",
    "title": "车内花艺布置",
    "desc": "",
-   "price": "",
+   "price": "328",
    "categoryId": "aab8cf46",
    "images": [
     "uploads/mx8kzuld-a02d7822.jpg"
@@ -1486,33 +1484,16 @@
    "createdAt": "2026-12-04T06:07:01.541Z"
   },
   {
-   "id": "d32dcd70b0",
-   "title": "后备箱花艺",
-   "desc": "",
-   "price": "",
-   "categoryId": "aab8cf46",
-   "images": [
-    "uploads/mx8kzulw-603f0ce5.jpg"
-   ],
-   "tags": [
-    "后备箱",
-    "惊喜"
-   ],
-   "hidden": false,
-   "order": 85,
-   "createdAt": "2026-12-04T06:07:01.559Z"
-  },
-  {
    "id": "4e60d51c77",
    "title": "蓝色绣球花桶",
    "desc": "",
-   "price": "",
+   "price": "128",
    "categoryId": "6250481c",
    "images": [
     "uploads/mx8kzumg-a369beb7.jpg"
    ],
    "tags": [
-    "花桶",
+    "抱抱桶",
     "蓝色"
    ],
    "hidden": false,
@@ -1523,7 +1504,7 @@
    "id": "b4b99732e3",
    "title": "向日葵手提花篮",
    "desc": "",
-   "price": "",
+   "price": "45",
    "categoryId": "6250481c",
    "images": [
     "uploads/mx8kzumz-43c7a399.jpg"
@@ -1625,7 +1606,7 @@
    "id": "660dd8b35a",
    "title": "后备箱花盒",
    "desc": "",
-   "price": "",
+   "price": "268",
    "categoryId": "aab8cf46",
    "images": [
     "uploads/mx8kzuq9-1b33927f.jpg"
@@ -1654,23 +1635,6 @@
    "hidden": false,
    "order": 94,
    "createdAt": "2026-12-04T06:07:01.735Z"
-  },
-  {
-   "id": "a5c7da46b4",
-   "title": "白玫瑰红点缀花束",
-   "desc": "",
-   "price": "",
-   "categoryId": "ae4c8b4c",
-   "images": [
-    "uploads/mx8kzur8-3b2d295f.jpg"
-   ],
-   "tags": [
-    "白玫瑰",
-    "小束"
-   ],
-   "hidden": false,
-   "order": 95,
-   "createdAt": "2026-12-04T06:07:01.752Z"
   },
   {
    "id": "b910114adf",
