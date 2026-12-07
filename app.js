@@ -987,6 +987,7 @@ function mineHTML() {
       </button>
     </div>
 
+    ${S.admin ? requestsHomeHTML() : ''}
     <div class="group">
       <div class="group-title">店主</div>
       ${
@@ -1008,6 +1009,141 @@ function mineHTML() {
     </div>
 
     <p class="footnote" id="ver"></p>`;
+}
+
+function requestsHomeHTML() {
+  const list = (S.requests || []).slice();
+  const pending = list.filter((r) => r.status !== 'done').length;
+  return `<div class="group">
+    <div class="group-title">顾客清单<span class="n">${list.length}</span></div>
+    ${
+      list.length
+        ? list.slice(0, 3).map(reqHomeCard).join('') +
+          `<button class="row" type="button" data-act="req-all"><span>查看全部<span class="sub">${pending} 条待处理</span></span><span class="chev">${I.chev}</span></button>`
+        : `<div class="req-empty">还没有顾客清单<span>顾客发送心愿单后会出现在这里</span></div>`
+    }
+  </div>`;
+}
+
+function reqHomeCard(r) {
+  const done = r.status === 'done';
+  const items = r.items || [];
+  return `<button class="req-home" type="button" data-act="req-open" data-id="${esc(r.id)}">
+    <div class="req-home-head">
+      <span class="req-home-name">${esc(r.name || '未留名')}</span>
+      <span class="pill ${done ? 'done' : 'new'}">${done ? '已处理' : '待处理'}</span>
+      <span class="req-home-time">${fmtTime(r.createdAt)}</span>
+      <span class="req-home-chev">${I.chev}</span>
+    </div>
+    <div class="req-home-contact">${esc(r.contact || '未留联系方式')}${r.wantTime ? ' · 期望 ' + esc(r.wantTime) : ''}${items.length ? ' · ' + items.length + ' 件' : ''}</div>
+    ${
+      items.length
+        ? `<div class="req-home-items">${items
+            .slice(0, 3)
+            .map((it) => `<span class="req-thumb"><img src="${esc(thumbOf(it.image || ''))}" alt="">${esc(it.title)}</span>`)
+            .join('')}${items.length > 3 ? `<span class="req-thumb more">+${items.length - 3}</span>` : ''}</div>`
+        : ''
+    }
+    ${r.note ? `<div class="req-home-note">${esc(r.note)}</div>` : ''}
+  </button>`;
+}
+
+function openRequestDetail(id) {
+  const r = (S.requests || []).find((x) => x.id === id);
+  if (!r) return;
+  const done = r.status === 'done';
+  const items = r.items || [];
+  const contact = r.contact || '';
+  const phone = contact.replace(/[^\d+]/g, '');
+  const sh = openSheet(`
+    <div class="sheet-head">
+      <button type="button" data-act="close" aria-label="关闭">${I.close}</button>
+      <span class="title">顾客清单</span>
+      <span style="width:34px"></span>
+    </div>
+    <div class="form sheet-body with-head">
+      <div class="req-detail-top">
+        <div>
+          <div class="req-detail-name">${esc(r.name || '未留名')}</div>
+          <div class="form-sub">${fmtTime(r.createdAt)}</div>
+        </div>
+        <span class="pill ${done ? 'done' : 'new'}">${done ? '已处理' : '待处理'}</span>
+      </div>
+      <div class="panel" style="margin-top:16px;padding:14px">
+        <div class="req-detail-row"><span>联系方式</span><b>${esc(contact || '未留')}</b></div>
+        ${r.wantTime ? `<div class="req-detail-row"><span>期望时间</span><b>${esc(r.wantTime)}</b></div>` : ''}
+        ${r.note ? `<div class="req-detail-note">${esc(r.note)}</div>` : ''}
+      </div>
+      <div class="req-detail-items">
+        ${items
+          .map(
+            (it) => `<div class="req-detail-item">
+              <img src="${esc(thumbOf(it.image || ''))}" alt="">
+              <div class="req-detail-it-main"><div>${esc(it.title)}</div><div class="form-sub">${it.price ? '¥' + esc(it.price) : '价格面议'}</div></div>
+            </div>`
+          )
+          .join('')}
+      </div>
+      <div class="req-detail-actions">
+        ${contact ? `<button class="btn btn-sm" type="button" id="reqCopy">复制联系方式</button>` : ''}
+        ${phone ? `<a class="btn btn-sm" href="tel:${esc(phone)}">打电话</a>` : ''}
+        <button class="btn btn-sm" type="button" id="reqToggle">${done ? '标记待处理' : '标记已处理'}</button>
+        <button class="btn btn-sm" type="button" id="reqDel" style="color:#a2544c">删除</button>
+      </div>
+    </div>`);
+  const copy = sh.querySelector('#reqCopy');
+  if (copy) copy.addEventListener('click', () => copyText(contact));
+  sh.querySelector('#reqToggle').addEventListener('click', async () => {
+    const status = done ? 'new' : 'done';
+    await api('/api/requests/status', { method: 'POST', body: { id: r.id, status } });
+    r.status = status;
+    render();
+    openRequestDetail(r.id);
+    toast(status === 'done' ? '已标记为已处理' : '已标记为待处理');
+  });
+  sh.querySelector('#reqDel').addEventListener('click', async () => {
+    const yes = await confirmSheet({ title: '删除这条顾客清单？', text: '删除后无法恢复。', ok: '删除' });
+    if (!yes) return;
+    await api('/api/requests/delete', { method: 'POST', body: { id: r.id } });
+    S.requests = S.requests.filter((x) => x.id !== r.id);
+    closeSheet();
+    render();
+    toast('已删除');
+  });
+}
+
+function openRequestsAll() {
+  let filter = 'pending';
+  const sh = openSheet(`
+    <div class="sheet-head">
+      <button type="button" data-act="close" aria-label="关闭">${I.close}</button>
+      <span class="title">顾客清单</span>
+      <span style="width:34px"></span>
+    </div>
+    <div class="form sheet-body with-head">
+      <div class="filter-chips" id="reqFilters">
+        <button class="fchip on" type="button" data-f="pending">待处理</button>
+        <button class="fchip" type="button" data-f="done">已处理</button>
+        <button class="fchip" type="button" data-f="all">全部</button>
+      </div>
+      <div id="reqAllList"></div>
+    </div>`);
+  const draw = () => {
+    const list = (S.requests || []).filter((r) =>
+      filter === 'all' ? true : filter === 'done' ? r.status === 'done' : r.status !== 'done'
+    );
+    sh.querySelector('#reqAllList').innerHTML = list.length
+      ? list.map(reqHomeCard).join('')
+      : `<div class="req-empty">这里还没有清单</div>`;
+  };
+  sh.querySelectorAll('#reqFilters .fchip').forEach((b) =>
+    b.addEventListener('click', () => {
+      filter = b.dataset.f;
+      sh.querySelectorAll('#reqFilters .fchip').forEach((x) => x.classList.toggle('on', x === b));
+      draw();
+    })
+  );
+  draw();
 }
 
 function tabbarHTML() {
@@ -2316,6 +2452,12 @@ document.addEventListener('click', async (e) => {
       }
       case 'move-cat':
         await moveCat(el.dataset.id, Number(el.dataset.dir));
+        break;
+      case 'req-open':
+        openRequestDetail(el.dataset.id);
+        break;
+      case 'req-all':
+        openRequestsAll();
         break;
       case 'req-status':
         await api('/api/requests/status', { method: 'POST', body: { id: el.dataset.id, status: el.dataset.status } });
