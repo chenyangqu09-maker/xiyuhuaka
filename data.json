@@ -81,7 +81,7 @@
    "id": "9c85fc4c65",
    "title": "花礼果盒",
    "desc": "",
-   "price": "",
+   "price": "168",
    "categoryId": "9972cd28",
    "images": [
     "uploads/mx8kztf8-b27d8bc6.jpg"
@@ -115,7 +115,7 @@
    "id": "bf3f9f4f7c",
    "title": "白绿洋桔梗花束",
    "desc": "",
-   "price": "",
+   "price": "98",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kztgi-9986719c.jpg"
@@ -132,7 +132,7 @@
    "id": "e094e3784a",
    "title": "香槟玫瑰花束",
    "desc": "",
-   "price": "",
+   "price": "68",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kztgx-a3e9eff4.jpg"
@@ -149,7 +149,7 @@
    "id": "4ccfd68253",
    "title": "粉玫瑰小花束",
    "desc": "",
-   "price": "",
+   "price": "88",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kzthe-be67d663.jpg"
@@ -166,7 +166,7 @@
    "id": "a58b4b6ee7",
    "title": "紫色飞燕草花束",
    "desc": "",
-   "price": "",
+   "price": "58",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kzthv-737d9128.jpg"
@@ -182,8 +182,8 @@
   {
    "id": "af0973539d",
    "title": "零食花束",
-   "desc": "",
-   "price": "",
+   "desc": "手工费",
+   "price": "58",
    "categoryId": "9972cd28",
    "images": [
     "uploads/mx8kzti9-76dd558a.jpg"
@@ -199,8 +199,8 @@
   {
    "id": "7bdec4649e",
    "title": "粉紫圆形花束",
-   "desc": "",
-   "price": "",
+   "desc": "一岁一礼",
+   "price": "120",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kztip-8b465658.jpg"
@@ -217,7 +217,7 @@
    "id": "d6083026c7",
    "title": "粉白花花束",
    "desc": "",
-   "price": "",
+   "price": "88",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kztj3-0ae20291.jpg"
@@ -234,7 +234,7 @@
    "id": "f404fa2f15",
    "title": "蓝白花束",
    "desc": "",
-   "price": "",
+   "price": "80",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kztjk-3eede09e.jpg"
@@ -251,7 +251,7 @@
    "id": "230fba05c7",
    "title": "白玫瑰复古花束",
    "desc": "",
-   "price": "",
+   "price": "45",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kztk3-a72b1fea.jpg"
@@ -267,8 +267,8 @@
   {
    "id": "b977a84100",
    "title": "粉橘花束",
-   "desc": "",
-   "price": "",
+   "desc": "多巴胺色彩",
+   "price": "128",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kztkj-fb3c4419.jpg"
@@ -285,7 +285,7 @@
    "id": "9bf59e8219",
    "title": "白绿手扎花束",
    "desc": "",
-   "price": "",
+   "price": "150",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kztl0-d4754172.jpg"
@@ -302,7 +302,7 @@
    "id": "8b14fdb0dc",
    "title": "粉玫瑰球型花束",
    "desc": "",
-   "price": "",
+   "price": "128",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kztlh-2f00e0ed.jpg"
@@ -319,7 +319,7 @@
    "id": "90ea92af45",
    "title": "蓝白混搭花束",
    "desc": "",
-   "price": "",
+   "price": "90",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kztm3-7f6ec1a5.jpg"
@@ -336,7 +336,7 @@
    "id": "8789b8715e",
    "title": "水果花篮",
    "desc": "",
-   "price": "",
+   "price": "128",
    "categoryId": "9972cd28",
    "images": [
     "uploads/mx8kztmp-6c717b1d.jpg"
@@ -353,7 +353,7 @@
    "id": "9dd85a6116",
    "title": "紫色系花束",
    "desc": "",
-   "price": "",
+   "price": "120",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kztn7-f93e8a9e.jpg"
@@ -370,7 +370,7 @@
    "id": "ddbb1eeeab",
    "title": "粉紫混搭花束",
    "desc": "",
-   "price": "",
+   "price": "75",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kztno-c754902a.jpg"
@@ -387,7 +387,7 @@
    "id": "26894b5808",
    "title": "红粉花束",
    "desc": "",
-   "price": "",
+   "price": "75",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kzto5-b49b1b71.jpg"
@@ -403,8 +403,8 @@
   {
    "id": "3c80280ce6",
    "title": "粉百合花束 · 2",
-   "desc": "",
-   "price": "",
+   "desc": "酷皮（小包子）",
+   "price": "128",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kzton-6b4a97f2.jpg"
@@ -421,7 +421,7 @@
    "id": "01bc10c0a4",
    "title": "蓝粉花束",
    "desc": "",
-   "price": "",
+   "price": "88",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kztp6-cc7429f1.jpg"
@@ -437,8 +437,8 @@
   {
    "id": "b4026ce109",
    "title": "白玫瑰桌花",
-   "desc": "",
-   "price": "",
+   "desc": "坦尼克白玫瑰",
+   "price": "120",
    "categoryId": "aab8cf46",
    "images": [
     "uploads/mx8kztpk-15ba22d8.jpg"
@@ -454,8 +454,8 @@
   {
    "id": "bb586514b3",
    "title": "粉白花篮",
-   "desc": "",
-   "price": "",
+   "desc": "剑兰，百合，紫罗兰",
+   "price": "98",
    "categoryId": "6250481c",
    "images": [
     "uploads/mx8kztq1-7aba526e.jpg"
@@ -472,7 +472,7 @@
    "id": "4923b3c481",
    "title": "水果花篮 · 2",
    "desc": "",
-   "price": "",
+   "price": "85",
    "categoryId": "9972cd28",
    "images": [
     "uploads/mx8kztqg-81ce91e2.jpg"
@@ -488,8 +488,8 @@
   {
    "id": "5690d5e295",
    "title": "蓝绣球花束",
-   "desc": "",
-   "price": "",
+   "desc": "蓝绣球，坦尼克",
+   "price": "98",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kztqw-cf0cc61b.jpg"
@@ -522,8 +522,8 @@
   {
    "id": "dd8f8c4a77",
    "title": "粉玫瑰花束",
-   "desc": "",
-   "price": "",
+   "desc": "仙子之吻",
+   "price": "120",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kztrt-df364b4c.jpg"
@@ -533,14 +533,14 @@
     "温柔"
    ],
    "hidden": false,
-   "order": 28,
+   "order": 30,
    "createdAt": "2026-12-04T06:07:00.476Z"
   },
   {
    "id": "b168338594",
    "title": "紫粉花束",
    "desc": "",
-   "price": "",
+   "price": "68",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kztsa-5e2db333.jpg"
@@ -550,14 +550,14 @@
     "混搭"
    ],
    "hidden": false,
-   "order": 29,
+   "order": 28,
    "createdAt": "2026-12-04T06:07:00.493Z"
   },
   {
    "id": "760d4be685",
    "title": "粉玫瑰黑纸花束",
    "desc": "",
-   "price": "",
+   "price": "140",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kztss-e09ff74e.jpg"
@@ -567,14 +567,14 @@
     "黑色包装"
    ],
    "hidden": false,
-   "order": 30,
+   "order": 29,
    "createdAt": "2026-12-04T06:07:00.511Z"
   },
   {
    "id": "5f39a190b8",
    "title": "红玫瑰双层花束",
    "desc": "",
-   "price": "",
+   "price": "198",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kzttj-50e6403e.jpg"
@@ -591,7 +591,7 @@
    "id": "71682288a0",
    "title": "紫白花束",
    "desc": "",
-   "price": "",
+   "price": "128",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kztu1-48f208c0.jpg"
@@ -608,7 +608,7 @@
    "id": "c1a59d5663",
    "title": "白绿花束",
    "desc": "",
-   "price": "",
+   "price": "88",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kztuj-c12b07e8.jpg"
@@ -625,7 +625,7 @@
    "id": "93bdecf682",
    "title": "白百合花束",
    "desc": "",
-   "price": "",
+   "price": "98",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kztv2-6b7569e6.jpg"
@@ -642,7 +642,7 @@
    "id": "e853c65d2f",
    "title": "红粉混搭花束",
    "desc": "",
-   "price": "",
+   "price": "128",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kztvh-6bb0177a.jpg"
@@ -659,8 +659,8 @@
    "id": "05292e87da",
    "title": "红色大花束",
    "desc": "",
-   "price": "",
-   "categoryId": "ae4c8b4c",
+   "price": "68",
+   "categoryId": "9972cd28",
    "images": [
     "uploads/mx8kztvx-5adf0841.jpg"
    ],
@@ -676,7 +676,7 @@
    "id": "8606b6ffdf",
    "title": "黄白花束",
    "desc": "",
-   "price": "",
+   "price": "98",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kztwi-7307da96.jpg"
@@ -693,7 +693,7 @@
    "id": "5604b83663",
    "title": "粉色圆型大花束",
    "desc": "",
-   "price": "",
+   "price": "128",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kztx1-7ab1d57c.jpg"
@@ -710,7 +710,7 @@
    "id": "7532580bbd",
    "title": "紫粉混搭花束",
    "desc": "",
-   "price": "",
+   "price": "140",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kztxh-ad56e73a.jpg"
@@ -727,8 +727,8 @@
    "id": "67a16a8d9d",
    "title": "粉色圆型花束",
    "desc": "",
-   "price": "",
-   "categoryId": "ae4c8b4c",
+   "price": "98",
+   "categoryId": "9972cd28",
    "images": [
     "uploads/mx8kzty4-fe8958e0.jpg"
    ],
@@ -742,15 +742,14 @@
   },
   {
    "id": "6f3cdf2b8d",
-   "title": "巧克力花束",
+   "title": "玩具花束",
    "desc": "",
-   "price": "",
+   "price": "58",
    "categoryId": "9972cd28",
    "images": [
     "uploads/mx8kztym-b57ed079.jpg"
    ],
    "tags": [
-    "巧克力",
     "创意"
    ],
    "hidden": false,
@@ -761,7 +760,7 @@
    "id": "19dcf6ab08",
    "title": "白绿森系花束",
    "desc": "",
-   "price": "",
+   "price": "80",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kztz4-5d32c065.jpg"
@@ -778,7 +777,7 @@
    "id": "904f3e8402",
    "title": "黄色百合花束",
    "desc": "",
-   "price": "",
+   "price": "58",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kztzn-b4ba3251.jpg"
@@ -795,7 +794,7 @@
    "id": "36a4b7576a",
    "title": "蓝白清新花束",
    "desc": "",
-   "price": "",
+   "price": "120",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kzu03-786038cd.jpg"
@@ -812,7 +811,7 @@
    "id": "6ab4a64555",
    "title": "粉紫温柔花束",
    "desc": "",
-   "price": "",
+   "price": "98",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kzu0k-521647ce.jpg"
@@ -829,8 +828,8 @@
    "id": "8d92dfeb3c",
    "title": "瓶插桌花",
    "desc": "",
-   "price": "",
-   "categoryId": "aab8cf46",
+   "price": "168",
+   "categoryId": "650a038a",
    "images": [
     "uploads/mx8kzu11-bdce8fab.jpg"
    ],
@@ -846,7 +845,7 @@
    "id": "5b2cd2678f",
    "title": "粉紫优雅花束",
    "desc": "",
-   "price": "",
+   "price": "120",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kzu1u-9422c033.jpg"
@@ -863,7 +862,7 @@
    "id": "0814c6b272",
    "title": "红玫瑰花盒",
    "desc": "",
-   "price": "",
+   "price": "368",
    "categoryId": "6250481c",
    "images": [
     "uploads/mx8kzu2b-354c098f.jpg"
@@ -878,9 +877,9 @@
   },
   {
    "id": "0a575cf6f7",
-   "title": "蓝白巧克力花束",
+   "title": "蓝白香烟花束",
    "desc": "",
-   "price": "",
+   "price": "98",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kzu2u-6d83fffb.jpg"
@@ -897,7 +896,7 @@
    "id": "9a4ec7c05d",
    "title": "白色系花束",
    "desc": "",
-   "price": "",
+   "price": "98",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kzu3c-c49644d1.jpg"
@@ -914,7 +913,7 @@
    "id": "48536b86f9",
    "title": "白蓝花束",
    "desc": "",
-   "price": "",
+   "price": "98",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kzu3t-1cd4d55d.jpg"
@@ -931,7 +930,7 @@
    "id": "f65bf3c8fc",
    "title": "粉色混搭花束",
    "desc": "",
-   "price": "",
+   "price": "128",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kzu4c-1635b3e5.jpg"
@@ -948,7 +947,7 @@
    "id": "cb5caa5cf3",
    "title": "粉白小束",
    "desc": "",
-   "price": "",
+   "price": "85",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kzu4x-7112ed83.jpg"
@@ -964,8 +963,8 @@
   {
    "id": "40b40c4928",
    "title": "白绿清雅花束",
-   "desc": "",
-   "price": "",
+   "desc": "茉莉，白桔梗",
+   "price": "98",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kzu5c-685f8e35.jpg"
@@ -980,15 +979,14 @@
   },
   {
    "id": "9eee52d5be",
-   "title": "牛皮纸小花束",
+   "title": "复古秋季花束",
    "desc": "",
-   "price": "",
+   "price": "158",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kzu5t-99732a81.jpg"
    ],
    "tags": [
-    "小束",
     "牛皮纸"
    ],
    "hidden": false,
@@ -999,7 +997,7 @@
    "id": "7411fab981",
    "title": "红玫瑰花束",
    "desc": "",
-   "price": "",
+   "price": "120",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kzu6c-c308b792.jpg"
@@ -1014,15 +1012,14 @@
   },
   {
    "id": "90d92d4ba6",
-   "title": "绿乒乓菊花束",
+   "title": "阳光玫瑰花束",
    "desc": "",
-   "price": "",
-   "categoryId": "ae4c8b4c",
+   "price": "85",
+   "categoryId": "9972cd28",
    "images": [
     "uploads/mx8kzu6s-4f6c16e6.jpg"
    ],
    "tags": [
-    "乒乓菊",
     "绿色"
    ],
    "hidden": false,
@@ -1033,7 +1030,7 @@
    "id": "39e5f83ede",
    "title": "白绿桌花",
    "desc": "",
-   "price": "",
+   "price": "35",
    "categoryId": "aab8cf46",
    "images": [
     "uploads/mx8kzu79-440bfb48.jpg"
@@ -1050,7 +1047,7 @@
    "id": "d80ac1630f",
    "title": "红玫瑰经典花束",
    "desc": "",
-   "price": "",
+   "price": "128",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kzu7p-a274337d.jpg"
@@ -1065,9 +1062,9 @@
   },
   {
    "id": "a001ce51d3",
-   "title": "白绿手提花篮",
+   "title": "白绿手提礼盒",
    "desc": "",
-   "price": "",
+   "price": "75",
    "categoryId": "6250481c",
    "images": [
     "uploads/mx8kzu87-62e52c75.jpg"
@@ -1084,7 +1081,7 @@
    "id": "584e0c1a54",
    "title": "粉玫瑰花束 · 2",
    "desc": "",
-   "price": "",
+   "price": "68",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kzu8n-34293d77.jpg"
@@ -1101,7 +1098,7 @@
    "id": "e6b1ec65f5",
    "title": "粉白洋牡丹花束",
    "desc": "",
-   "price": "",
+   "price": "98",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kzu94-2b861db9.jpg"
@@ -1118,7 +1115,7 @@
    "id": "6c8e973ad0",
    "title": "红粉节日花束",
    "desc": "",
-   "price": "",
+   "price": "288",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kzu9k-021a63ff.jpg"
@@ -1134,8 +1131,8 @@
   {
    "id": "59be1973b6",
    "title": "红粉双层花束",
-   "desc": "",
-   "price": "",
+   "desc": "红蕾丝，仙子",
+   "price": "98",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kzua4-2bf3217b.jpg"
@@ -1152,7 +1149,7 @@
    "id": "1cb6866907",
    "title": "领证花束",
    "desc": "",
-   "price": "",
+   "price": "188",
    "categoryId": "650a038a",
    "images": [
     "uploads/mx8kzuap-751e092f.jpg"
@@ -1169,7 +1166,7 @@
    "id": "7aec02cac5",
    "title": "伴娘花束",
    "desc": "",
-   "price": "",
+   "price": "328",
    "categoryId": "650a038a",
    "images": [
     "uploads/mx8kzub8-23684054.jpg"
@@ -1186,7 +1183,7 @@
    "id": "9bfd3b9aaf",
    "title": "红粉组合花束",
    "desc": "",
-   "price": "",
+   "price": "280",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kzubx-45f81bd5.jpg"
@@ -1203,7 +1200,7 @@
    "id": "4d41c520b8",
    "title": "白玫瑰街拍花束",
    "desc": "",
-   "price": "",
+   "price": "58",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kzuck-b8d6046c.jpg"
@@ -1220,7 +1217,7 @@
    "id": "e4fdfdf35a",
    "title": "粉色康乃馨花束",
    "desc": "",
-   "price": "",
+   "price": "58",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kzudb-c73b1aba.jpg"
@@ -1237,7 +1234,7 @@
    "id": "26c1ce3306",
    "title": "粉色小花束",
    "desc": "",
-   "price": "",
+   "price": "58",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kzudv-42b72b86.jpg"
@@ -1254,7 +1251,7 @@
    "id": "a289fa3b96",
    "title": "彩色混搭花束",
    "desc": "",
-   "price": "",
+   "price": "88",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kzuei-21005b92.jpg"
@@ -1271,7 +1268,7 @@
    "id": "63e3b7dd3e",
    "title": "红玫瑰蓝色包装",
    "desc": "",
-   "price": "",
+   "price": "120",
    "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mx8kzuf3-556e8efe.jpg"
@@ -1305,7 +1302,7 @@
    "id": "68f67d91c3",
    "title": "红玫瑰手捧",
    "desc": "",
-   "price": "",
+   "price": "128",
    "categoryId": "650a038a",
    "images": [
     "uploads/mx8kzug3-72e09853.jpg"
@@ -1322,7 +1319,7 @@
    "id": "9fea6fb941",
    "title": "红玫瑰蝴蝶兰手捧",
    "desc": "",
-   "price": "",
+   "price": "158",
    "categoryId": "650a038a",
    "images": [
     "uploads/mx8kzugi-1988934e.jpg"
@@ -1339,7 +1336,7 @@
    "id": "64500bbe9f",
    "title": "粉白手捧",
    "desc": "",
-   "price": "",
+   "price": "128",
    "categoryId": "650a038a",
    "images": [
     "uploads/mx8kzugy-e8634ab8.jpg"
@@ -1356,7 +1353,7 @@
    "id": "4772a17fcf",
    "title": "红粉手捧",
    "desc": "",
-   "price": "",
+   "price": "128",
    "categoryId": "650a038a",
    "images": [
     "uploads/mx8kzuhh-3257e21d.jpg"
