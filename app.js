@@ -618,7 +618,7 @@ function storyHTML() {
     </div>
 
     <button class="btn btn-primary btn-block story-share" type="button" data-act="story-share">把故事发给店主<span class="story-arrow">→</span></button>
-    <p class="story-note">选好后可以一键分享，或复制文字发店主微信。店主会按你的故事配色、配花。</p>
+    <p class="story-note">点下面按钮会生成一张故事图片，保存后发店主微信即可。店主会按你的故事配色、配花。</p>
     <button class="link-btn story-reset" type="button" data-act="story-reset">清空重选</button>
   </main>`;
 }
@@ -639,18 +639,21 @@ async function shareStory() {
       await api('/api/story', { method: 'POST', body: { to: st.to, style: st.style, size: st.size, budget: st.budget } });
     } catch (e) { /* ignore */ }
   }
-  if (navigator.share) {
-    try {
-      await navigator.share({ title: '故事花束 · ' + S.shop.name, text });
-      return;
-    } catch (e) {
-      if (e && e.name === 'AbortError') return;
-    }
+  toast('正在生成故事图片…');
+  let blob = null;
+  try { blob = await buildStoryCard(st); } catch (e) { blob = null; }
+  if (!blob) {
+    await copyText(text);
+    toast('已复制，发给店主微信即可');
+    return;
   }
-  await copyText(text);
-  toast('已复制，发给店主微信即可');
+  showImageSheet(blob, {
+    title: '故事花束已生成',
+    sub: '长按保存图片，发给店主微信即可；她会按故事配色、配花。',
+    text,
+    filename: 'story.png',
+  });
 }
-
 
 /* ---------------------------------------------------------- 渲染：作品集 */
 const FACET_GROUPS = [
@@ -1076,6 +1079,255 @@ function openDetail(id) {
 }
 
 /* ---------------------------------------------------------- 顾客提交心愿单 */
+/* ---------------------------------------------------------- 生成分享图片 */
+const CARD = {
+  paper: '#f6f3ee',
+  ink: '#161310',
+  muted: '#8d7a70',
+  line: '#d8cec0',
+  serif: '"Songti SC", "STSong", "SimSun", serif',
+  sans: '-apple-system, "PingFang SC", "Microsoft YaHei", sans-serif',
+};
+
+function loadImg(src) {
+  return new Promise((resolve) => {
+    if (!src) return resolve(null);
+    const img = new Image();
+    let done = false;
+    const finish = (v) => { if (!done) { done = true; resolve(v); } };
+    img.onload = () => finish(img);
+    img.onerror = () => finish(null);
+    setTimeout(() => finish(null), 6000);
+    img.src = src;
+  });
+}
+
+function wrapLines(ctx, text, maxWidth) {
+  const lines = [];
+  let line = '';
+  String(text || '').split('').forEach((ch) => {
+    if (ch === '\n') { lines.push(line); line = ''; return; }
+    const test = line + ch;
+    if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = ch; }
+    else line = test;
+  });
+  if (line) lines.push(line);
+  return lines;
+}
+
+function cardHeader(ctx, W, title) {
+  ctx.fillStyle = CARD.paper;
+  ctx.fillRect(0, 0, W, 5000);
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = CARD.muted;
+  ctx.font = '15px ' + CARD.sans;
+  ctx.fillText('F L O W E R   A T E L I E R', 60, 64);
+  ctx.fillStyle = CARD.ink;
+  ctx.font = '46px ' + CARD.serif;
+  ctx.fillText(S.shop.name, 58, 124);
+  ctx.fillStyle = CARD.muted;
+  ctx.font = '17px ' + CARD.sans;
+  ctx.fillText('花艺作品集', 61, 158);
+  ctx.strokeStyle = CARD.ink;
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(60, 186);
+  ctx.lineTo(W - 60, 186);
+  ctx.stroke();
+  ctx.fillStyle = CARD.ink;
+  ctx.font = '32px ' + CARD.serif;
+  ctx.fillText(title, 60, 240);
+}
+
+async function buildWishCard(items, req) {
+  const W = 750;
+  const rows = items.slice(0, 6);
+  const hasReq = !!(req && (req.name || req.contact || req.wantTime || req.note));
+  const H = 300 + rows.length * 156 + (hasReq ? 300 : 0) + 150;
+  const canvas = document.createElement('canvas');
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  cardHeader(ctx, W, '心愿单');
+
+  const imgs = await Promise.all(rows.map((w) => loadImg(thumbOf((w.images || [])[0] || ''))));
+  const qr = await loadImg('uploads/qr.png');
+  let y = 290;
+  rows.forEach((w, i) => {
+    const img = imgs[i];
+    ctx.fillStyle = '#eae4da';
+    ctx.fillRect(60, y, 110, 138);
+    if (img) {
+      const r = Math.max(110 / img.width, 138 / img.height);
+      const dw = img.width * r;
+      const dh = img.height * r;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(60, y, 110, 138);
+      ctx.clip();
+      ctx.drawImage(img, 60 + (110 - dw) / 2, y + (138 - dh) / 2, dw, dh);
+      ctx.restore();
+    }
+    ctx.fillStyle = CARD.ink;
+    ctx.font = '23px ' + CARD.serif;
+    const lines = wrapLines(ctx, w.title, 470).slice(0, 2);
+    lines.forEach((line, k) => ctx.fillText(line, 192, y + 48 + k * 32));
+    ctx.fillStyle = CARD.muted;
+    ctx.font = '16px ' + CARD.sans;
+    ctx.fillText(w.price ? '¥' + w.price : '面议', 192, y + 48 + lines.length * 32 + 22);
+    ctx.strokeStyle = CARD.line;
+    ctx.beginPath();
+    ctx.moveTo(60, y + 152);
+    ctx.lineTo(W - 60, y + 152);
+    ctx.stroke();
+    y += 156;
+  });
+
+  if (items.length > 6) {
+    ctx.fillStyle = CARD.muted;
+    ctx.font = '16px ' + CARD.sans;
+    ctx.fillText('还有 ' + (items.length - 6) + ' 件，完整清单可在网站上查看', 60, y + 8);
+    y += 30;
+  }
+
+  if (hasReq) {
+    y += 44;
+    const lines = [];
+    if (req.name) lines.push('称呼：' + req.name);
+    if (req.contact) lines.push('联系方式：' + req.contact);
+    if (req.wantTime) lines.push('期望时间：' + req.wantTime);
+    if (req.note) lines.push('备注：' + req.note);
+    ctx.fillStyle = CARD.muted;
+    ctx.font = '16px ' + CARD.sans;
+    let ly = y;
+    lines.forEach((line) => {
+      wrapLines(ctx, line, W - 120).slice(0, 2).forEach((l) => {
+        ctx.fillText(l, 60, ly);
+        ly += 30;
+      });
+    });
+  }
+
+  const fy = H - 180;
+  ctx.strokeStyle = CARD.ink;
+  ctx.beginPath();
+  ctx.moveTo(60, fy);
+  ctx.lineTo(W - 60, fy);
+  ctx.stroke();
+  ctx.fillStyle = CARD.ink;
+  ctx.font = '18px ' + CARD.serif;
+  ctx.fillText('长按保存图片 · 发给店主', 60, fy + 44);
+  ctx.fillStyle = CARD.muted;
+  ctx.font = '14px ' + CARD.sans;
+  ctx.fillText('喜遇花咖 · 花艺作品集', 60, fy + 74);
+  if (qr) {
+    ctx.drawImage(qr, W - 156, fy + 10, 96, 96);
+    ctx.fillStyle = CARD.muted;
+    ctx.font = '13px ' + CARD.sans;
+    ctx.fillText('扫码看作品', W - 156, fy + 130);
+  }
+
+  return new Promise((resolve) => canvas.toBlob(resolve, 'image/png', 0.95));
+}
+
+async function buildStoryCard(st) {
+  const W = 750;
+  const H = 1020;
+  const canvas = document.createElement('canvas');
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  cardHeader(ctx, W, '故事花束');
+  const qr = await loadImg('uploads/qr.png');
+  const rows = [
+    ['送给', st.to],
+    ['风格', st.style],
+    ['大小', st.size + (storySizeLabel(st.size) ? ' · ' + storySizeLabel(st.size) : '')],
+    ['预算', st.budget ? '¥' + st.budget : '面议'],
+  ];
+  let y = 330;
+  rows.forEach(([k, v]) => {
+    ctx.fillStyle = CARD.muted;
+    ctx.font = '16px ' + CARD.sans;
+    ctx.fillText(k, 60, y + 24);
+    ctx.fillStyle = CARD.ink;
+    ctx.font = '32px ' + CARD.serif;
+    ctx.fillText(v || '—', 170, y + 26);
+    ctx.strokeStyle = CARD.line;
+    ctx.beginPath();
+    ctx.moveTo(60, y + 62);
+    ctx.lineTo(W - 60, y + 62);
+    ctx.stroke();
+    y += 100;
+  });
+  ctx.fillStyle = CARD.ink;
+  ctx.font = '22px ' + CARD.serif;
+  ctx.fillText('把想说的话，交给一束花。', 60, 800);
+  ctx.strokeStyle = CARD.ink;
+  ctx.beginPath();
+  ctx.moveTo(60, 840);
+  ctx.lineTo(W - 60, 840);
+  ctx.stroke();
+  ctx.fillStyle = CARD.muted;
+  ctx.font = '14px ' + CARD.sans;
+  ctx.fillText('长按保存图片 · 发给店主', 60, 880);
+  ctx.fillText('喜遇花咖 · 花艺作品集', 60, 908);
+  if (qr) {
+    ctx.drawImage(qr, W - 156, 860, 96, 96);
+    ctx.fillStyle = CARD.muted;
+    ctx.font = '13px ' + CARD.sans;
+    ctx.fillText('扫码看作品', W - 156, 982);
+  }
+  return new Promise((resolve) => canvas.toBlob(resolve, 'image/png', 0.95));
+}
+
+function showImageSheet(blob, opts) {
+  const url = URL.createObjectURL(blob);
+  const sh = openSheet(`
+    <div class="sheet-head">
+      <button type="button" data-act="close" aria-label="返回">${I.close}</button>
+      <span class="title">${esc(opts.title)}</span>
+      <span style="width:34px"></span>
+    </div>
+    <div class="form sheet-body with-head">
+      <div class="form-sub">${esc(opts.sub || '')}</div>
+      <img src="${url}" alt="${esc(opts.title)}" style="width:100%;display:block;margin-top:12px;border-radius:10px;border:1px solid #e4dcd1">
+      <p class="admin-note" style="text-align:center;margin-top:10px">长按图片可以保存到相册，或在电脑上右键保存。</p>
+      <div class="form-actions" style="margin-top:14px">
+        <button type="button" class="btn btn-block" id="saveCard">保存图片</button>
+        <button type="button" class="btn btn-primary btn-block" id="shareCard">发给店主</button>
+      </div>
+      <button type="button" class="link-btn" id="copyCardText" style="margin-top:14px;display:block;width:100%">复制文字版</button>
+    </div>`);
+  sh.querySelector('#saveCard').addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = opts.filename || 'card.png';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    toast('图片已生成，去相册或下载里查看');
+  });
+  sh.querySelector('#shareCard').addEventListener('click', async () => {
+    const file = new File([blob], opts.filename || 'card.png', { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], title: opts.title, text: opts.text || '' });
+        return;
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+      }
+    }
+    if (opts.text) await copyText(opts.text);
+    toast('图片请长按保存，再发到微信');
+  });
+  if (opts.text) {
+    sh.querySelector('#copyCardText').addEventListener('click', () => copyText(opts.text));
+  } else {
+    sh.querySelector('#copyCardText').style.display = 'none';
+  }
+}
+
 function openRequest() {
   const items = wishItems();
   if (!items.length) {
@@ -1118,7 +1370,7 @@ function openRequest() {
       <div class="field"><label>想说的话（选填）</label><textarea class="textarea" id="rNote" maxlength="200" placeholder="送给谁、喜欢的颜色、预算范围…"></textarea></div>
       <div class="form-actions">
         <button type="button" class="btn btn-block" data-act="close">再想想</button>
-        <button type="submit" class="btn btn-primary btn-block">${STATIC ? '生成清单' : '发给店主'}</button>
+        <button type="submit" class="btn btn-primary btn-block">${STATIC ? '生成清单图片' : '生成图片发给店主'}</button>
       </div>
     </form>`;
 
@@ -1149,30 +1401,36 @@ function openRequest() {
   });
 }
 
-function requestDone(items, req) {
+async function requestDone(items, req) {
   const text = wishText(items, req);
-  const sentTitle = STATIC ? '已生成' : '已发送';
-  const doneTitle = STATIC ? '清单已经整理好了' : '清单已经送到店里了';
-  const doneSub = STATIC
-    ? '点「复制清单」发到店主微信，她会按清单帮你留花材、确认价格。'
-    : '店主会在看到后联系你确认。也可以把这份清单直接发微信给她。';
-  const sh = openSheet(`
-    <div class="sheet-head">
-      <span style="width:34px"></span>
-      <span class="title">${sentTitle}</span>
-      <button type="button" data-act="close" aria-label="关闭">${I.close}</button>
-    </div>
-    <div class="form sheet-body with-head">
-      <div class="form-title">${doneTitle}</div>
-      <div class="form-sub">${doneSub}</div>
-      <div class="panel" style="margin-top:18px;padding:14px;font-size:12.5px;line-height:1.95;color:#6b5a51;white-space:pre-wrap">${esc(text)}</div>
-      <div class="form-actions">
-        <button type="button" class="btn btn-block" id="copyWish">${I.copy} 复制清单</button>
-        <button type="button" class="btn btn-primary btn-block" data-act="close">好的</button>
+  toast('正在生成心愿单图片…');
+  let blob = null;
+  try { blob = await buildWishCard(items, req); } catch (e) { blob = null; }
+  if (!blob) {
+    const sh = openSheet(`
+      <div class="sheet-head">
+        <span style="width:34px"></span>
+        <span class="title">已生成</span>
+        <button type="button" data-act="close" aria-label="关闭">${I.close}</button>
       </div>
-      <p class="admin-note" style="text-align:center;margin-top:18px">想再挑几件？心愿单会一直保留。</p>
-    </div>`);
-  $('#copyWish', sh).addEventListener('click', () => copyText(text));
+      <div class="form sheet-body with-head">
+        <div class="form-title">清单已经整理好了</div>
+        <div class="form-sub">把下面的文字复制给店主即可。</div>
+        <div class="panel" style="margin-top:18px;padding:14px;font-size:12.5px;line-height:1.95;color:#6b5a51;white-space:pre-wrap">${esc(text)}</div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-primary btn-block" id="copyWish">${I.copy} 复制清单</button>
+          <button type="button" class="btn btn-block" data-act="close">好的</button>
+        </div>
+      </div>`);
+    sh.querySelector('#copyWish').addEventListener('click', () => copyText(text));
+    return;
+  }
+  showImageSheet(blob, {
+    title: '心愿单已生成',
+    sub: '长按保存图片，发给店主微信即可；店主会按清单留花材、确认价格。',
+    text,
+    filename: 'wishlist.png',
+  });
 }
 
 /* ---------------------------------------------------------- 店主登录 */
