@@ -1240,7 +1240,7 @@ function adminHTML() {
         <div class="a-title">管理后台</div>
         <div class="a-sub">${esc(S.shop.name)}</div>
       </div>
-      <button class="btn btn-sm btn-primary" type="button" data-act="publish" data-label="发布" aria-label="发布到网上" style="margin-right:8px">发布</button>
+      <button class="btn btn-sm btn-primary" type="button" data-act="publish" data-label="同步发布" aria-label="同步发布到两个网站" style="margin-right:8px">同步发布</button>
       <button class="btn btn-sm" type="button" data-act="logout">退出</button>
     </div>
     <div class="segmented">
@@ -1412,9 +1412,9 @@ function settingsAdminHTML() {
     </form>
 
     <div class="panel" style="margin-top:12px;padding:14px">
-      <div class="form-title" style="font-size:16px">发布到网上</div>
-      <div class="form-sub">把当前作品打包上传到 GitHub Pages。手机上点一下即可，电脑需要开着。</div>
-      <button class="btn btn-primary btn-block btn-sm" type="button" data-act="publish" data-label="立即发布" style="margin-top:12px">立即发布</button>
+      <div class="form-title" style="font-size:16px">同步发布到两个网站</div>
+      <div class="form-sub">一次操作，同时更新腾讯云主站和 GitHub Pages 备用站，约 1–4 分钟，电脑需要开着。</div>
+      <button class="btn btn-primary btn-block btn-sm" type="button" data-act="publish" data-label="立即同步发布" style="margin-top:12px">立即同步发布</button>
       <div id="publishState" class="form-sub" style="margin-top:9px;line-height:1.7"></div>
     </div>
 
@@ -1434,18 +1434,18 @@ function settingsAdminHTML() {
 /* ---------------------------------------------------------- 发布到网上 */
 async function publishSite(btn) {
   const yes = await confirmSheet({
-    title: '发布到网上？',
-    text: '会把当前作品打包上传到 GitHub Pages，约 1–3 分钟，电脑需要开着。',
-    ok: '开始发布',
+    title: '同步发布到两个网站？',
+    text: '会同时更新腾讯云主站和 GitHub Pages 备用站，约 1–4 分钟，电脑需要开着。',
+    ok: '开始同步',
   });
   if (!yes) return;
   try {
     await api('/api/publish', { method: 'POST' });
-    toast('开始发布…');
+    toast('开始同步发布…');
     if (btn) {
       btn.dataset.label = btn.dataset.label || btn.textContent;
       btn.disabled = true;
-      btn.textContent = '发布中…';
+      btn.textContent = '同步中…';
     }
     pollPublish(btn);
   } catch (err) {
@@ -1458,7 +1458,14 @@ async function pollPublish(btn) {
     const st = await api('/api/publish/status');
     const el = document.getElementById('publishState');
     if (el) {
-      el.textContent = st.running ? '发布中…（约 1–3 分钟）' : (st.ok ? '已发布：' + st.url : '发布失败，请重试');
+      if (st.running) {
+        el.textContent = '同步中…（约 1–4 分钟）';
+      } else if (st.ok) {
+        const alt = st.alt ? ' · <a href="' + esc(st.alt) + '" target="_blank" rel="noopener">备用站</a>' : '';
+        el.innerHTML = '已同步发布：<a href="' + esc(st.url) + '" target="_blank" rel="noopener">腾讯云主站</a>' + alt;
+      } else {
+        el.textContent = '发布失败，请重试（详细日志见电脑窗口）';
+      }
     }
     if (st.running) {
       setTimeout(() => pollPublish(btn), 2000);
@@ -1468,7 +1475,7 @@ async function pollPublish(btn) {
       btn.disabled = false;
       btn.textContent = btn.dataset.label || '发布';
     }
-    toast(st.ok ? '已发布到线上' : '发布失败，请看电脑窗口日志');
+    toast(st.ok ? '已同步发布到两个网站' : '发布失败，请看电脑窗口日志');
   } catch (e) {
     setTimeout(pollPublish, 3000);
   }
