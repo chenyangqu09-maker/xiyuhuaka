@@ -1811,6 +1811,20 @@
    "hidden": false,
    "order": 107,
    "createdAt": "2026-12-07T06:23:01.070Z"
+  },
+  {
+   "id": "5e72d5b6bf",
+   "title": "002",
+   "desc": "",
+   "price": "98",
+   "categoryId": "2f870ca8",
+   "images": [
+    "uploads/mxdgcfvz-30bbe4a8.jpg"
+   ],
+   "tags": [],
+   "hidden": false,
+   "order": 108,
+   "createdAt": "2026-12-07T15:56:25.039Z"
   }
  ]
 }
