@@ -498,7 +498,8 @@
    "categoryId": "2f870ca8",
    "images": [
     "uploads/mx8kztqw-cf0cc61b.jpg",
-    "uploads/mxcvyhnn-3275101c.jpg"
+    "uploads/mxcvyhnn-3275101c.jpg",
+    "uploads/mxfz5vld-909061ca.jpg"
    ],
    "tags": [
     "绣球",
@@ -1825,6 +1826,50 @@
    "hidden": false,
    "order": 108,
    "createdAt": "2026-12-07T15:56:25.039Z"
+  },
+  {
+   "id": "ea85837bd5",
+   "title": "唯一（21朵）",
+   "desc": "",
+   "price": "120",
+   "categoryId": "2f870ca8",
+   "images": [
+    "uploads/mxeas9wy-292845e7.jpg"
+   ],
+   "tags": [
+    "玫瑰"
+   ],
+   "hidden": false,
+   "order": 109,
+   "createdAt": "2026-12-08T06:07:57.556Z"
+  },
+  {
+   "id": "c1b5d0ca66",
+   "title": "003",
+   "desc": "",
+   "price": "98",
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/mxeaswxi-6433acbf.jpg"
+   ],
+   "tags": [],
+   "hidden": false,
+   "order": 110,
+   "createdAt": "2026-12-08T06:08:49.662Z"
+  },
+  {
+   "id": "c8e5c4f934",
+   "title": "唯一（17朵）",
+   "desc": "",
+   "price": "98",
+   "categoryId": "2f870ca8",
+   "images": [
+    "uploads/mxemhbdh-81c75db0.jpg"
+   ],
+   "tags": [],
+   "hidden": false,
+   "order": 111,
+   "createdAt": "2026-12-08T11:35:53.022Z"
   }
  ]
 }
