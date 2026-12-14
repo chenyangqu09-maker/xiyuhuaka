@@ -1870,6 +1870,21 @@
    "hidden": false,
    "order": 111,
    "createdAt": "2026-12-08T11:35:53.022Z"
+  },
+  {
+   "id": "e28580d589",
+   "title": "006",
+   "desc": "",
+   "price": "120",
+   "categoryId": "2f870ca8",
+   "images": [
+    "uploads/mxn2xleb-df4c3944.jpg",
+    "uploads/mxn2xloa-5a4bbb98.jpg"
+   ],
+   "tags": [],
+   "hidden": false,
+   "order": 112,
+   "createdAt": "2026-12-14T09:38:20.563Z"
   }
  ]
 }
