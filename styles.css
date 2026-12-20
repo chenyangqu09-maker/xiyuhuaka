@@ -750,3 +750,6 @@ button.tag { border: none; font-family: inherit; background: none; }
 .fchip { border: 1px solid var(--line-2); background: none; padding: 6px 12px; font-size: 11.5px; color: var(--ink-2); }
 .fchip.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .req-home-chev { color: var(--line-2); font-size: 14px; margin-left: 4px; }
+
+.sortbar { display: flex; align-items: center; gap: 8px; padding: 0 0 12px; }
+.sort-label { font-size: 11px; color: var(--muted); letter-spacing: 1px; margin-right: 2px; }

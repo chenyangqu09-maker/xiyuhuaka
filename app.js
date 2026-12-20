@@ -97,6 +97,7 @@ const S = {
   admin: false,
   adminTab: 'works',
   adminQ: '',
+  adminSort: localStorage.getItem('fshop.adminSort') || 'recent',
   token: localStorage.getItem(TOKEN_KEY) || '',
   wish: new Set(readWish()),
   q: '',
@@ -1660,8 +1661,16 @@ function adminWorkMatches(w) {
 }
 
 function adminRowsHTML() {
-  const list = S.works.filter(adminWorkMatches);
   const filtering = S.adminQ.trim() !== '';
+  const recent = S.adminSort !== 'manual';
+  let list = S.works.filter(adminWorkMatches);
+  if (recent) {
+    list = list.slice().sort((a, b) => {
+      const ta = a.updatedAt || a.createdAt || '';
+      const tb = b.updatedAt || b.createdAt || '';
+      return String(tb).localeCompare(String(ta));
+    });
+  }
   if (!list.length) {
     return `<div class="empty" style="padding:40px 24px">${I.flower}<h3>没有匹配的作品</h3><p>换个词试试，或者清空搜索框。</p></div>`;
   }
@@ -1670,16 +1679,17 @@ function adminRowsHTML() {
       const i = S.works.indexOf(w);
       const cat = S.categories.find((c) => c.id === w.categoryId);
       const meta = [cat ? cat.name : '未分类', w.price ? '¥' + w.price : '', (w.images || []).length + ' 图'].filter(Boolean).join(' · ');
+      const edited = recent && w.updatedAt ? ' · 编辑于 ' + fmtTime(w.updatedAt) : '';
       return `<div class="arow">
             <label class="pick"><input type="checkbox" data-select="${w.id}" ${S.selected.has(w.id) ? 'checked' : ''}></label>
             <img src="${esc(thumbOf((w.images || [])[0] || ''))}" alt="" loading="lazy">
             <div class="a-main">
               <div class="a-name" style="${w.hidden ? 'opacity:.5' : ''}">${esc(w.title)}</div>
-              <div class="a-meta">${esc(meta)}${w.hidden ? ' · 已隐藏' : ''}</div>
+              <div class="a-meta">${esc(meta)}${esc(edited)}${w.hidden ? ' · 已隐藏' : ''}</div>
             </div>
             <div class="a-tools">
               ${
-                filtering
+                filtering || recent
                   ? ''
                   : `<button class="icon-btn" type="button" data-act="move-work" data-id="${w.id}" data-dir="-1" ${i === 0 ? 'disabled' : ''} aria-label="上移">${I.up}</button>
                      <button class="icon-btn" type="button" data-act="move-work" data-id="${w.id}" data-dir="1" ${i === S.works.length - 1 ? 'disabled' : ''} aria-label="下移">${I.down}</button>`
@@ -1704,9 +1714,14 @@ function worksAdminHTML() {
     <div class="admin-search">
       <input class="input" id="adminSearch" value="${esc(S.adminQ)}" placeholder="搜作品名、标签或分类（共 ${S.works.length} 件）" autocomplete="off">
     </div>
+    <div class="sortbar">
+      <span class="sort-label">排序</span>
+      <button class="fchip ${S.adminSort !== 'manual' ? 'on' : ''}" type="button" data-act="admin-sort" data-sort="recent">最近编辑</button>
+      <button class="fchip ${S.adminSort === 'manual' ? 'on' : ''}" type="button" data-act="admin-sort" data-sort="manual">手动排序</button>
+    </div>
     <div class="panel" id="adminList">${adminRowsHTML()}</div>
     <div class="sticky-add"><button class="btn btn-primary btn-block" type="button" data-act="new-work">${I.plus} 上传新作品</button></div>
-    <p class="admin-note">顾客端只显示未隐藏的作品；清空搜索后可以用上下箭头调顺序。点铅笔改名字、图片、分类和标签（标签会影响顾客搜索）。</p>`;
+    <p class="admin-note">默认按最近编辑排序，刚改完的作品会排在最前面；切到「手动排序」可以用上下箭头调整顾客看到的顺序。</p>`;
 }
 
 function catsAdminHTML() {
@@ -2433,6 +2448,11 @@ document.addEventListener('click', async (e) => {
         break;
       case 'edit-work':
         openEditor(S.works.find((w) => w.id === el.dataset.id));
+        break;
+      case 'admin-sort':
+        S.adminSort = el.dataset.sort === 'manual' ? 'manual' : 'recent';
+        localStorage.setItem('fshop.adminSort', S.adminSort);
+        render();
         break;
       case 'del-work':
         await deleteWork(el.dataset.id);
