@@ -740,9 +740,19 @@ const FACET_GROUPS = [
   },
 ];
 
+function workCategoryIds(w) {
+  if (Array.isArray(w.categoryIds)) return w.categoryIds;
+  return w.categoryId ? [w.categoryId] : [];
+}
+
+function workCategories(w) {
+  const ids = workCategoryIds(w);
+  return S.categories.filter((c) => ids.includes(c.id));
+}
+
 function workText(w) {
-  const cat = S.categories.find((c) => c.id === w.categoryId);
-  return [w.title, w.desc, (w.tags || []).join(' '), cat ? cat.name : ''].join(' ').toLowerCase();
+  const cats = workCategories(w).map((c) => c.name);
+  return [w.title, w.desc, (w.tags || []).join(' '), cats.join(' ')].join(' ').toLowerCase();
 }
 
 function matchFacet(w, item) {
@@ -813,11 +823,11 @@ function searchRowHTML() {
 
 function listAreaHTML() {
   if (isSearching()) return searchSummaryHTML() + gridHTML(filteredWorks());
-  return chipsHTML() + gridHTML(S.cat === 'all' ? S.works : S.works.filter((w) => w.categoryId === S.cat));
+  return chipsHTML() + gridHTML(S.cat === 'all' ? S.works : S.works.filter((w) => workCategoryIds(w).includes(S.cat)));
 }
 
 function chipsHTML() {
-  const countOf = (id) => S.works.filter((w) => w.categoryId === id).length;
+  const countOf = (id) => S.works.filter((w) => workCategoryIds(w).includes(id)).length;
   return `<div class="chips">
       <button class="chip ${S.cat === 'all' ? 'active' : ''}" type="button" data-act="cat" data-id="all">全部<span class="n">${S.works.length}</span></button>
       ${S.categories
@@ -1203,7 +1213,7 @@ function openDetail(id) {
   setWorkURL(w.id);
   updateDetailMeta(w);
   const images = (w.images && w.images.length ? w.images : ['']).filter(Boolean);
-  const cat = S.categories.find((c) => c.id === w.categoryId);
+  const cats = workCategories(w);
   const on = S.wish.has(w.id);
 
   const html = `
@@ -1219,7 +1229,7 @@ function openDetail(id) {
         ${images.length > 1 ? `<div class="dots" id="dots">${images.map((_, i) => `<span class="dot ${i === 0 ? 'on' : ''}"></span>`).join('')}</div>` : ''}
       </div>
       <div class="detail">
-        ${cat ? `<div class="cat">${esc(cat.name)}</div>` : ''}
+        ${cats.length ? `<div class="cat">${cats.map((c) => esc(c.name)).join(' / ')}</div>` : ''}
         <h2>${esc(w.title)}</h2>
         ${w.price ? `<div class="price-lg">${priceHTML(w.price)}</div>` : ''}
         ${(w.tags || []).length ? `<div class="tagrow">${w.tags.map((t) => `<button class="tag" type="button" data-act="search-tag" data-tag="${esc(t)}">${esc(t)}</button>`).join('')}</div>` : ''}
@@ -1686,8 +1696,8 @@ function adminHTML() {
 function adminWorkMatches(w) {
   const q = S.adminQ.trim().toLowerCase();
   if (!q) return true;
-  const cat = S.categories.find((c) => c.id === w.categoryId);
-  const text = [w.title, (w.tags || []).join(' '), cat ? cat.name : '', w.price].join(' ').toLowerCase();
+  const catNames = workCategories(w).map((c) => c.name);
+  const text = [w.title, (w.tags || []).join(' '), catNames.join(' '), w.price].join(' ').toLowerCase();
   return q
     .split(/[\s,，、]+/)
     .filter(Boolean)
@@ -1711,8 +1721,8 @@ function adminRowsHTML() {
   return list
     .map((w) => {
       const i = S.works.indexOf(w);
-      const cat = S.categories.find((c) => c.id === w.categoryId);
-      const meta = [cat ? cat.name : '未分类', w.price ? '¥' + w.price : '', (w.images || []).length + ' 图'].filter(Boolean).join(' · ');
+      const catNames = workCategories(w).map((c) => c.name);
+      const meta = [catNames.length ? catNames.join(' / ') : '未分类', w.price ? '¥' + w.price : '', (w.images || []).length + ' 图'].filter(Boolean).join(' · ');
       const edited = recent && w.updatedAt ? ' · 编辑于 ' + fmtTime(w.updatedAt) : '';
       return `<div class="arow">
             <label class="pick"><input type="checkbox" data-select="${w.id}" ${S.selected.has(w.id) ? 'checked' : ''}></label>
@@ -1762,7 +1772,7 @@ function worksAdminHTML() {
 function catsAdminHTML() {
   const rows = S.categories
     .map((c, i) => {
-      const n = S.works.filter((w) => w.categoryId === c.id).length;
+      const n = S.works.filter((w) => workCategoryIds(w).includes(c.id)).length;
       return `<div class="cat-row">
         <div class="c-name">${esc(c.name)}<span class="c-n">${n} 件</span></div>
         <div class="a-tools">
@@ -1780,7 +1790,7 @@ function catsAdminHTML() {
       <input class="input" id="newCatName" maxlength="16" placeholder="新分类名，例如：永生花" style="flex:1">
       <button class="btn btn-dark btn-sm" type="submit" style="flex:0 0 auto">新建</button>
     </form>
-    <p class="admin-note">分类可以随时改名，作品会跟着一起更新；删除分类不会删除作品，作品会变成「未分类」。</p>`;
+    <p class="admin-note">一个作品可以同时放进多个分类（编辑作品时点选）；分类改名后作品会跟着更新；删除分类不会删除作品，只是把作品从该分类移出，只在这个分类的作品会变成「未分类」。</p>`;
 }
 
 function requestsAdminHTML() {
@@ -2002,19 +2012,30 @@ function tagEditorHTML(draft) {
     }`;
 }
 
+function catPickerHTML(draft) {
+  const chosen = new Set(draft.categoryIds || []);
+  if (!S.categories.length) return '<span class="ed-tag-empty">还没有分类，可以先去后台「分类」里新建。</span>';
+  return `<div class="ed-cats">${S.categories
+    .map(
+      (c) =>
+        `<button type="button" class="ed-cat ${chosen.has(c.id) ? 'on' : ''}" data-cat-toggle="${esc(c.id)}" role="checkbox" aria-checked="${chosen.has(c.id)}">${esc(c.name)}</button>`
+    )
+    .join('')}</div>
+    <div class="ed-cat-count">已选 <b>${chosen.size}</b> 个分类</div>`;
+}
+
 function openEditor(work, preset) {
   const draft = {
     id: work ? work.id : '',
     images: work ? (work.images || []).slice() : [],
     hidden: work ? !!work.hidden : false,
     tags: work ? (work.tags || []).map((t) => String(t).trim()).filter(Boolean).slice(0, TAG_MAX_COUNT) : [],
+    categoryIds: work
+      ? workCategoryIds(work).filter((id) => S.categories.some((c) => c.id === id))
+      : preset && preset.categoryId
+      ? [preset.categoryId]
+      : [],
   };
-  const defaultCat = work ? work.categoryId : (preset && preset.categoryId) || (S.categories[0] ? S.categories[0].id : '');
-  const catOptions =
-    `<option value="">未分类</option>` +
-    S.categories
-      .map((c) => `<option value="${c.id}" ${c.id === defaultCat ? 'selected' : ''}>${esc(c.name)}</option>`)
-      .join('');
 
   const html = `
     <div class="sheet-head">
@@ -2034,9 +2055,12 @@ function openEditor(work, preset) {
 
       <div class="field"><label>作品名称</label><input class="input" id="fTitle" maxlength="40" value="${esc(work ? work.title : '')}" placeholder="例如：落日玫瑰"></div>
 
-      <div class="field-row">
-        <div class="field"><label>价格（选填）</label><input class="input" id="fPrice" maxlength="20" inputmode="decimal" value="${esc(work ? work.price : '')}" placeholder="328"></div>
-        <div class="field"><label>分类</label><select class="select" id="fCat">${catOptions}</select></div>
+      <div class="field"><label>价格（选填）</label><input class="input" id="fPrice" maxlength="20" inputmode="decimal" value="${esc(work ? work.price : '')}" placeholder="328"></div>
+
+      <div class="field">
+        <label>所属分类 · 可同时选多个</label>
+        <div class="ed-catbox" id="catPicker">${catPickerHTML(draft)}</div>
+        <div class="ed-tag-tip">点一下选中，再点一下取消；一个作品可以同时放进多个分类，不选就是「未分类」。</div>
       </div>
 
       <div class="field">
@@ -2067,6 +2091,10 @@ function openEditor(work, preset) {
 
   const sh = openSheet(html);
 
+  const refreshCats = () => {
+    const box = $('#catPicker', sh);
+    if (box) box.innerHTML = catPickerHTML(draft);
+  };
   const tagInput = $('#fTagInput', sh);
   const refreshTags = () => {
     const box = $('#tagEditor', sh);
@@ -2131,6 +2159,15 @@ function openEditor(work, preset) {
   };
 
   sh.addEventListener('click', (e) => {
+    const catBtn = e.target.closest('[data-cat-toggle]');
+    if (catBtn) {
+      const cid = catBtn.dataset.catToggle;
+      const idx = draft.categoryIds.indexOf(cid);
+      if (idx >= 0) draft.categoryIds.splice(idx, 1);
+      else if (S.categories.some((c) => c.id === cid)) draft.categoryIds.push(cid);
+      refreshCats();
+      return;
+    }
     const tagAdd = e.target.closest('[data-tag-add]');
     if (tagAdd) {
       addTags(tagAdd.dataset.tagAdd);
@@ -2218,7 +2255,8 @@ function openEditor(work, preset) {
           id: draft.id || undefined,
           title,
           price: $('#fPrice', sh).value.trim(),
-          categoryId: $('#fCat', sh).value,
+          categoryIds: draft.categoryIds.slice(),
+          categoryId: draft.categoryIds[0] || '',
           tags: draft.tags.slice(),
           desc: $('#fDesc', sh).value.trim(),
           images: draft.images,
@@ -2361,10 +2399,10 @@ async function deleteWork(id) {
 }
 
 async function deleteCat(cat) {
-  const n = S.works.filter((w) => w.categoryId === cat.id).length;
+  const n = S.works.filter((w) => workCategoryIds(w).includes(cat.id)).length;
   const yes = await confirmSheet({
     title: `删除分类「${cat.name}」？`,
-    text: n ? `这个分类下有 ${n} 件作品，删除后它们会变成「未分类」，作品本身不会丢。` : '这个分类下还没有作品。',
+    text: n ? `这个分类下有 ${n} 件作品，删除后它们会从这个分类移出，仍保留在其他分类里；只在这个分类的作品会变成「未分类」，作品本身不会丢。` : '这个分类下还没有作品。',
     ok: '删除分类',
   });
   if (!yes) return;
