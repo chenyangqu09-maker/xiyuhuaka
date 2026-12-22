@@ -19,6 +19,35 @@ const TOKEN_KEY = 'fshop.token.v1';
 
 const priceHTML = (p) => (p === '' || p == null ? '' : '<span class="cur">¥</span>' + esc(p));
 
+/* ---------------------------------------------------------- 标签 */
+const TAG_MAX_COUNT = 8;
+const TAG_MAX_LEN = 12;
+
+// 把输入的一串文字拆成标签：支持中英文逗号、顿号、分号或空格分隔，可带 # 前缀
+function splitTagText(raw) {
+  return String(raw == null ? '' : raw)
+    .split(/[,，、;；\s]+/)
+    .map((t) => t.replace(/^[#＃]+/, '').trim().slice(0, TAG_MAX_LEN))
+    .filter(Boolean);
+}
+
+// 全店已经用过的标签，按使用次数从多到少排（排除当前作品已选的）
+function popularTags(exclude) {
+  const used = new Set((exclude || []).map((t) => String(t).toLowerCase()));
+  const map = new Map();
+  S.works.forEach((w) => {
+    (w.tags || []).forEach((raw) => {
+      const tag = String(raw || '').trim();
+      const key = tag.toLowerCase();
+      if (!tag || used.has(key)) return;
+      const it = map.get(key) || { tag, count: 0 };
+      it.count++;
+      map.set(key, it);
+    });
+  });
+  return [...map.values()].sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
+}
+
 const fmtTime = (iso) => {
   const d = new Date(iso);
   if (isNaN(d.getTime())) return '';
@@ -776,7 +805,7 @@ function searchRowHTML() {
   const n = S.facets.size;
   return `<div class="searchrow">
     <label class="searchbox">${I.search}
-      <input id="searchInput" type="search" value="${esc(S.q)}" placeholder="搜花名、颜色、花材，比如：粉玫瑰" autocomplete="off" enterkeyhint="search" aria-label="搜索作品">
+      <input id="searchInput" type="search" value="${esc(S.q)}" placeholder="搜花名、花材、标签，比如：温柔" autocomplete="off" enterkeyhint="search" aria-label="搜索作品">
     </label>
     <button class="filter-btn ${n ? 'on' : ''}" type="button" data-act="open-filter" aria-label="按特征筛选">${I.sliders}筛选${n ? `<b>${n}</b>` : ''}</button>
   </div>`;
@@ -902,7 +931,12 @@ function thumbOf(src) {
 
 function cardHTML(w) {
   const wished = S.wish.has(w.id);
-  const tags = (w.tags || []).slice(0, 2).map((t) => `<span class="tag">${esc(t)}</span>`).join('');
+  const allTags = Array.isArray(w.tags) ? w.tags : [];
+  const tags =
+    allTags
+      .slice(0, 3)
+      .map((t) => `<span class="tag">${esc(t)}</span>`)
+      .join('') + (allTags.length > 3 ? `<span class="tag tag-more">+${allTags.length - 3}</span>` : '');
   return `<article class="card ${w.hidden ? 'off' : ''}" data-act="work" data-id="${w.id}" tabindex="0" role="button" aria-label="${esc(w.title)}">
     <div class="thumb-wrap">
       <img class="thumb" src="${esc(thumbOf((w.images || [])[0] || ''))}" alt="${esc(w.title)}" loading="lazy" decoding="async">
@@ -1686,6 +1720,7 @@ function adminRowsHTML() {
             <div class="a-main">
               <div class="a-name" style="${w.hidden ? 'opacity:.5' : ''}">${esc(w.title)}</div>
               <div class="a-meta">${esc(meta)}${esc(edited)}${w.hidden ? ' · 已隐藏' : ''}</div>
+              ${(w.tags || []).length ? `<div class="a-tags">${w.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
             </div>
             <div class="a-tools">
               ${
@@ -1945,11 +1980,34 @@ function pickerHTML(draft) {
   }</div>`;
 }
 
+function tagEditorHTML(draft) {
+  const tags = draft.tags || [];
+  const chips = tags.length
+    ? tags
+        .map(
+          (t, i) =>
+            `<button type="button" class="ed-tag" data-tag-remove="${i}" aria-label="移除标签 ${esc(t)}">${esc(t)}<span class="ed-tag-x" aria-hidden="true">×</span></button>`
+        )
+        .join('')
+    : '<span class="ed-tag-empty">还没有标签，可以输入新标签，或点下面的常用标签</span>';
+  const sugg = popularTags(tags).slice(0, 12);
+  return `<div class="ed-tags">${chips}</div>
+    <div class="ed-tag-count">已添加 <b>${tags.length}</b>/${TAG_MAX_COUNT} 个标签</div>
+    ${
+      sugg.length
+        ? `<div class="ed-tag-suggest"><span class="ed-tag-suggest-label">常用标签</span>${sugg
+            .map((s) => `<button type="button" class="ed-tag-add" data-tag-add="${esc(s.tag)}">＋ ${esc(s.tag)}</button>`)
+            .join('')}</div>`
+        : ''
+    }`;
+}
+
 function openEditor(work, preset) {
   const draft = {
     id: work ? work.id : '',
     images: work ? (work.images || []).slice() : [],
     hidden: work ? !!work.hidden : false,
+    tags: work ? (work.tags || []).map((t) => String(t).trim()).filter(Boolean).slice(0, TAG_MAX_COUNT) : [],
   };
   const defaultCat = work ? work.categoryId : (preset && preset.categoryId) || (S.categories[0] ? S.categories[0].id : '');
   const catOptions =
@@ -1981,7 +2039,15 @@ function openEditor(work, preset) {
         <div class="field"><label>分类</label><select class="select" id="fCat">${catOptions}</select></div>
       </div>
 
-      <div class="field"><label>标签（用逗号分隔）</label><input class="input" id="fTags" maxlength="60" value="${esc(work ? (work.tags || []).join('、') : '')}" placeholder="玫瑰、橘调、送恋人"></div>
+      <div class="field">
+        <label>作品标签 · 可同时添加多个</label>
+        <div class="ed-tagbox" id="tagEditor">${tagEditorHTML(draft)}</div>
+        <div class="ed-tagrow">
+          <input class="input" id="fTagInput" maxlength="80" placeholder="输入标签，比如：温柔" autocomplete="off" enterkeyhint="done">
+          <button type="button" class="btn btn-sm" id="addTagBtn">添加</button>
+        </div>
+        <div class="ed-tag-tip">按回车或点「添加」；点标签上的 × 可移除。可加多个标签，如「粉玫瑰、温柔、送恋人」。</div>
+      </div>
 
       <div class="field"><label>作品介绍</label><textarea class="textarea" id="fDesc" maxlength="300" placeholder="用了什么花材、适合什么场合、尺寸…">${esc(work ? work.desc : '')}</textarea></div>
 
@@ -2001,12 +2067,85 @@ function openEditor(work, preset) {
 
   const sh = openSheet(html);
 
+  const tagInput = $('#fTagInput', sh);
+  const refreshTags = () => {
+    const box = $('#tagEditor', sh);
+    if (box) box.innerHTML = tagEditorHTML(draft);
+  };
+  // 添加一个或多个标签；返回是否已满/是否有新增，方便保存时拦住未加入的输入
+  const addTags = (raw) => {
+    const tokens = splitTagText(raw);
+    let added = 0;
+    let dup = '';
+    let full = false;
+    for (const t of tokens) {
+      if (draft.tags.some((x) => x.toLowerCase() === t.toLowerCase())) {
+        dup = t;
+        continue;
+      }
+      if (draft.tags.length >= TAG_MAX_COUNT) {
+        full = true;
+        break;
+      }
+      draft.tags.push(t);
+      added++;
+    }
+    if (added) refreshTags();
+    if (full) toast('最多添加 ' + TAG_MAX_COUNT + ' 个标签');
+    else if (!added && dup) toast('「' + dup + '」已经添加过了');
+    return { added, full };
+  };
+  const commitTagInput = () => {
+    const raw = tagInput.value;
+    if (!raw.trim()) return { added: 0, full: false };
+    const r = addTags(raw);
+    tagInput.value = '';
+    return r;
+  };
+  tagInput.addEventListener('keydown', (e) => {
+    if (e.isComposing || e.keyCode === 229) return;
+    if (e.key === 'Enter' || e.key === ',' || e.key === '，' || e.key === '、') {
+      e.preventDefault();
+      commitTagInput();
+    } else if (e.key === 'Backspace' && !tagInput.value && draft.tags.length) {
+      draft.tags.pop();
+      refreshTags();
+    }
+  });
+  tagInput.addEventListener('input', () => {
+    if (/[,，、;；\n]/.test(tagInput.value)) {
+      const parts = tagInput.value.split(/[,，、;；\n]/);
+      const tail = parts.pop();
+      addTags(parts.join('、'));
+      tagInput.value = tail;
+    }
+  });
+  $('#addTagBtn', sh).addEventListener('click', () => {
+    commitTagInput();
+    tagInput.focus();
+  });
+
   const refreshPicker = () => {
     const box = $('#picker', sh);
     if (box) box.outerHTML = pickerHTML(draft);
   };
 
   sh.addEventListener('click', (e) => {
+    const tagAdd = e.target.closest('[data-tag-add]');
+    if (tagAdd) {
+      addTags(tagAdd.dataset.tagAdd);
+      tagInput.focus();
+      return;
+    }
+    const tagRm = e.target.closest('[data-tag-remove]');
+    if (tagRm) {
+      const idx = Number(tagRm.dataset.tagRemove);
+      if (idx >= 0 && idx < draft.tags.length) {
+        draft.tags.splice(idx, 1);
+        refreshTags();
+      }
+      return;
+    }
     if (e.target.closest('#addImg')) {
       const fi = $('#fileInput', sh);
       if (fi) fi.click();
@@ -2064,6 +2203,8 @@ function openEditor(work, preset) {
 
   $('#workForm', sh).addEventListener('submit', async (e) => {
     e.preventDefault();
+    // 输入框里还有没按回车的标签，保存时一起加上；超出上限就先提醒，不丢用户的输入
+    if (commitTagInput().full) return;
     const btn = e.target.querySelector('button[type="submit"]');
     if (!draft.images.length) return toast('至少上传一张图片');
     const title = $('#fTitle', sh).value.trim();
@@ -2078,7 +2219,7 @@ function openEditor(work, preset) {
           title,
           price: $('#fPrice', sh).value.trim(),
           categoryId: $('#fCat', sh).value,
-          tags: $('#fTags', sh).value.trim(),
+          tags: draft.tags.slice(),
           desc: $('#fDesc', sh).value.trim(),
           images: draft.images,
           hidden: draft.hidden,

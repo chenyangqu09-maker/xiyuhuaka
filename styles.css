@@ -215,7 +215,13 @@ img { -webkit-user-drag: none; }
   letter-spacing: .1em; color: var(--ink-2);
 }
 .card .price .cur { font-size: 8.5px; margin-right: 2px; color: var(--muted); }
-.card .tags { display: none; }
+/* 作品卡片展示标签（最多 3 个，多出的显示 +N） */
+.card .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin-top: 7px; }
+.card .tags .tag {
+  display: inline-block; padding: 1px 5px; border: 1px solid var(--line);
+  color: var(--muted); font-size: 9px; line-height: 1.5; letter-spacing: .06em; white-space: nowrap;
+}
+.card .tags .tag-more { border-color: transparent; padding-left: 1px; padding-right: 1px; color: #a99f93; }
 .card .pin {
   position: absolute; top: 10px; left: 10px; z-index: 2;
   font-size: 8px; letter-spacing: .16em; color: var(--ink);
@@ -480,6 +486,30 @@ img { -webkit-user-drag: none; }
 .field-row > * { flex: 1; min-width: 0; }
 .field-row .field { margin-top: 20px; }
 
+/* 作品标签编辑器：已选标签 + 输入框 + 常用标签 */
+.ed-tagbox { margin-top: 2px; }
+.ed-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; min-height: 30px; }
+.ed-tag {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 8px 5px 10px;
+  border: 1px solid var(--ink); background: var(--ink); color: var(--paper);
+  font-size: 11px; line-height: 1.4; letter-spacing: .06em; border-radius: 0;
+}
+.ed-tag-x { font-size: 14px; line-height: 1; opacity: .75; }
+.ed-tag-empty { font-size: 10.5px; color: #aa9f93; letter-spacing: .03em; line-height: 1.7; }
+.ed-tag-count { margin-top: 7px; font-size: 9px; color: #a99e91; letter-spacing: .06em; }
+.ed-tag-count b { font-weight: 600; color: var(--ink-2); }
+.ed-tagrow { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+.ed-tagrow .input { flex: 1; min-width: 0; padding: 8px 2px; font-size: 15px; }
+.ed-tagrow .btn { flex: 0 0 auto; }
+.ed-tag-tip { margin-top: 8px; font-size: 9.5px; line-height: 1.8; color: #a79c8f; letter-spacing: .03em; }
+.ed-tag-suggest { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
+.ed-tag-suggest-label { flex: 0 0 100%; font-size: 9px; color: #a99e91; letter-spacing: .12em; margin-bottom: 1px; }
+.ed-tag-add {
+  border: 1px dashed var(--line-2); background: none; color: var(--ink-2); border-radius: 0;
+  padding: 4px 8px; font-size: 10.5px; line-height: 1.4; letter-spacing: .04em;
+}
+.ed-tag-add:active { opacity: .6; }
+
 .switch {
   display: flex; align-items: center; justify-content: space-between; gap: 14px;
   padding: 18px 0; border-bottom: 1px solid var(--line);
@@ -570,6 +600,8 @@ img { -webkit-user-drag: none; }
   letter-spacing: .05em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .arow .a-meta { margin-top: 5px; font-size: 9.5px; color: var(--muted); letter-spacing: .04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.arow .a-tags { display: flex; flex-wrap: wrap; gap: 3px 8px; margin-top: 5px; font-size: 9px; line-height: 1.6; color: #9c9183; letter-spacing: .03em; }
+.arow .a-tags span::before { content: "#"; opacity: .55; margin-right: 1px; }
 .arow .a-tools { display: flex; gap: 6px; flex: 0 0 auto; }
 .icon-btn {
   width: 28px; height: 28px; border-radius: 0; border: 1px solid var(--line-2);
