@@ -24,27 +24,32 @@
   {
    "id": "650a038a",
    "name": "婚礼手捧",
-   "order": 2
+   "order": 3
   },
   {
    "id": "6250481c",
    "name": "花盒花篮",
-   "order": 3
+   "order": 4
   },
   {
    "id": "aab8cf46",
    "name": "场景布置",
-   "order": 4
+   "order": 5
   },
   {
    "id": "9972cd28",
    "name": "创意定制",
-   "order": 5
+   "order": 6
   },
   {
    "id": "2f870ca8",
    "name": "主推热卖",
    "order": 0
+  },
+  {
+   "id": "3102e8d8",
+   "name": "男士花束",
+   "order": 2
   }
  ],
  "works": [
@@ -241,7 +246,7 @@
    "title": "蓝白花束",
    "desc": "",
    "price": "80",
-   "categoryId": "ae4c8b4c",
+   "categoryId": "3102e8d8",
    "images": [
     "uploads/mx8kztjk-3eede09e.jpg"
    ],
@@ -251,7 +256,8 @@
    ],
    "hidden": false,
    "order": 11,
-   "createdAt": "2026-12-04T06:07:00.181Z"
+   "createdAt": "2026-12-04T06:07:00.181Z",
+   "updatedAt": "2026-12-22T13:15:13.451Z"
   },
   {
    "id": "230fba05c7",
@@ -326,7 +332,7 @@
    "title": "蓝白混搭花束",
    "desc": "",
    "price": "90",
-   "categoryId": "ae4c8b4c",
+   "categoryId": "3102e8d8",
    "images": [
     "uploads/mx8kztm3-7f6ec1a5.jpg"
    ],
@@ -336,7 +342,8 @@
    ],
    "hidden": false,
    "order": 16,
-   "createdAt": "2026-12-04T06:07:00.271Z"
+   "createdAt": "2026-12-04T06:07:00.271Z",
+   "updatedAt": "2026-12-22T13:15:08.511Z"
   },
   {
    "id": "8789b8715e",
@@ -497,7 +504,7 @@
    "title": "蓝绣球花束",
    "desc": "蓝绣球，坦尼克",
    "price": "98",
-   "categoryId": "2f870ca8",
+   "categoryId": "3102e8d8",
    "images": [
     "uploads/mx8kztqw-cf0cc61b.jpg",
     "uploads/mxcvyhnn-3275101c.jpg",
@@ -509,7 +516,8 @@
    ],
    "hidden": false,
    "order": 26,
-   "createdAt": "2026-12-04T06:07:00.443Z"
+   "createdAt": "2026-12-04T06:07:00.443Z",
+   "updatedAt": "2026-12-22T13:15:02.605Z"
   },
   {
    "id": "dd8f8c4a77",
@@ -602,7 +610,7 @@
    "title": "白绿花束",
    "desc": "",
    "price": "88",
-   "categoryId": "2f870ca8",
+   "categoryId": "3102e8d8",
    "images": [
     "uploads/mx8kztuj-c12b07e8.jpg"
    ],
@@ -612,7 +620,8 @@
    ],
    "hidden": false,
    "order": 33,
-   "createdAt": "2026-12-04T06:07:00.576Z"
+   "createdAt": "2026-12-04T06:07:00.576Z",
+   "updatedAt": "2026-12-22T13:14:54.707Z"
   },
   {
    "id": "93bdecf682",
@@ -754,7 +763,7 @@
    "title": "白绿森系花束",
    "desc": "",
    "price": "80",
-   "categoryId": "ae4c8b4c",
+   "categoryId": "3102e8d8",
    "images": [
     "uploads/mx8kztz4-5d32c065.jpg"
    ],
@@ -764,7 +773,8 @@
    ],
    "hidden": false,
    "order": 42,
-   "createdAt": "2026-12-04T06:07:00.738Z"
+   "createdAt": "2026-12-04T06:07:00.738Z",
+   "updatedAt": "2026-12-22T13:14:47.701Z"
   },
   {
    "id": "904f3e8402",
@@ -788,7 +798,7 @@
    "title": "蓝白清新花束",
    "desc": "",
    "price": "120",
-   "categoryId": "2f870ca8",
+   "categoryId": "3102e8d8",
    "images": [
     "uploads/mx8kzu03-786038cd.jpg"
    ],
@@ -798,7 +808,8 @@
    ],
    "hidden": false,
    "order": 44,
-   "createdAt": "2026-12-04T06:07:00.775Z"
+   "createdAt": "2026-12-04T06:07:00.775Z",
+   "updatedAt": "2026-12-22T13:14:27.021Z"
   },
   {
    "id": "6ab4a64555",
@@ -873,7 +884,7 @@
    "title": "蓝白香烟花束",
    "desc": "",
    "price": "98",
-   "categoryId": "ae4c8b4c",
+   "categoryId": "3102e8d8",
    "images": [
     "uploads/mx8kzu2u-6d83fffb.jpg"
    ],
@@ -883,14 +894,15 @@
    ],
    "hidden": false,
    "order": 49,
-   "createdAt": "2026-12-04T06:07:00.872Z"
+   "createdAt": "2026-12-04T06:07:00.872Z",
+   "updatedAt": "2026-12-22T13:14:17.847Z"
   },
   {
    "id": "9a4ec7c05d",
    "title": "白色系花束",
    "desc": "",
    "price": "98",
-   "categoryId": "ae4c8b4c",
+   "categoryId": "3102e8d8",
    "images": [
     "uploads/mx8kzu3c-c49644d1.jpg"
    ],
@@ -900,14 +912,15 @@
    ],
    "hidden": false,
    "order": 50,
-   "createdAt": "2026-12-04T06:07:00.892Z"
+   "createdAt": "2026-12-04T06:07:00.892Z",
+   "updatedAt": "2026-12-22T13:14:13.751Z"
   },
   {
    "id": "48536b86f9",
    "title": "白蓝花束",
    "desc": "",
    "price": "98",
-   "categoryId": "ae4c8b4c",
+   "categoryId": "3102e8d8",
    "images": [
     "uploads/mx8kzu3t-1cd4d55d.jpg"
    ],
@@ -917,7 +930,8 @@
    ],
    "hidden": false,
    "order": 51,
-   "createdAt": "2026-12-04T06:07:00.908Z"
+   "createdAt": "2026-12-04T06:07:00.908Z",
+   "updatedAt": "2026-12-22T13:14:08.897Z"
   },
   {
    "id": "f65bf3c8fc",
@@ -958,7 +972,7 @@
    "title": "白绿清雅花束",
    "desc": "茉莉，白桔梗",
    "price": "98",
-   "categoryId": "ae4c8b4c",
+   "categoryId": "3102e8d8",
    "images": [
     "uploads/mx8kzu5c-685f8e35.jpg"
    ],
@@ -968,7 +982,8 @@
    ],
    "hidden": false,
    "order": 54,
-   "createdAt": "2026-12-04T06:07:00.963Z"
+   "createdAt": "2026-12-04T06:07:00.963Z",
+   "updatedAt": "2026-12-22T13:14:04.483Z"
   },
   {
    "id": "9eee52d5be",
@@ -1262,7 +1277,7 @@
    "title": "红玫瑰蓝色包装",
    "desc": "",
    "price": "120",
-   "categoryId": "ae4c8b4c",
+   "categoryId": "3102e8d8",
    "images": [
     "uploads/mx8kzuf3-556e8efe.jpg"
    ],
@@ -1272,7 +1287,8 @@
    ],
    "hidden": false,
    "order": 72,
-   "createdAt": "2026-12-04T06:07:01.313Z"
+   "createdAt": "2026-12-04T06:07:01.313Z",
+   "updatedAt": "2026-12-22T13:13:50.989Z"
   },
   {
    "id": "8729b198c6",
@@ -1618,7 +1634,7 @@
    "title": "蓝黄花束",
    "desc": "",
    "price": "",
-   "categoryId": "ae4c8b4c",
+   "categoryId": "3102e8d8",
    "images": [
     "uploads/mx8kzurt-ff81b2bb.jpg"
    ],
@@ -1628,14 +1644,15 @@
    ],
    "hidden": false,
    "order": 96,
-   "createdAt": "2026-12-04T06:07:01.772Z"
+   "createdAt": "2026-12-04T06:07:01.772Z",
+   "updatedAt": "2026-12-22T13:13:37.623Z"
   },
   {
    "id": "308961143e",
    "title": "森系花桶",
    "desc": "",
    "price": "",
-   "categoryId": "6250481c",
+   "categoryId": "3102e8d8",
    "images": [
     "uploads/mx8kzusd-207ce493.jpg"
    ],
@@ -1645,7 +1662,8 @@
    ],
    "hidden": false,
    "order": 97,
-   "createdAt": "2026-12-04T06:07:01.792Z"
+   "createdAt": "2026-12-04T06:07:01.792Z",
+   "updatedAt": "2026-12-22T13:13:30.992Z"
   },
   {
    "id": "f012826fc0",
@@ -1924,14 +1942,15 @@
    "title": "010",
    "desc": "",
    "price": "75",
-   "categoryId": "2f870ca8",
+   "categoryId": "3102e8d8",
    "images": [
     "uploads/mxqxda9o-bd153df4.jpg"
    ],
    "tags": [],
    "hidden": false,
    "order": 116,
-   "createdAt": "2026-12-17T02:13:23.788Z"
+   "createdAt": "2026-12-17T02:13:23.788Z",
+   "updatedAt": "2026-12-22T13:13:16.881Z"
   },
   {
    "id": "27ea76c5bc",
