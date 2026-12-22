@@ -1975,6 +1975,51 @@
    "hidden": false,
    "order": 119,
    "createdAt": "2026-12-19T08:50:46.223Z"
+  },
+  {
+   "id": "34c4810018",
+   "title": "乔迁抱抱桶",
+   "desc": "",
+   "price": "150",
+   "categoryId": "2f870ca8",
+   "images": [
+    "uploads/mxyip0dw-5d44a36e.jpg"
+   ],
+   "tags": [],
+   "hidden": false,
+   "order": 120,
+   "createdAt": "2026-12-22T09:44:49.860Z",
+   "updatedAt": "2026-12-22T09:44:49.860Z"
+  },
+  {
+   "id": "6868e7ca21",
+   "title": "乔迁抱抱桶002",
+   "desc": "",
+   "price": "150",
+   "categoryId": "aab8cf46",
+   "images": [
+    "uploads/mxyipen1-d67012e6.jpg"
+   ],
+   "tags": [],
+   "hidden": false,
+   "order": 121,
+   "createdAt": "2026-12-22T09:46:09.259Z",
+   "updatedAt": "2026-12-22T09:46:09.259Z"
+  },
+  {
+   "id": "5a6ee82dda",
+   "title": "乔迁抱抱桶003",
+   "desc": "",
+   "price": "150",
+   "categoryId": "2f870ca8",
+   "images": [
+    "uploads/mxyir4bp-3883baf6.jpg"
+   ],
+   "tags": [],
+   "hidden": false,
+   "order": 122,
+   "createdAt": "2026-12-22T09:46:25.517Z",
+   "updatedAt": "2026-12-22T09:46:25.517Z"
   }
  ]
 }
