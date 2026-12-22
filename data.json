@@ -442,10 +442,10 @@
   },
   {
    "id": "b4026ce109",
-   "title": "白玫瑰桌花",
+   "title": "纯白手捧花",
    "desc": "坦尼克白玫瑰",
    "price": "120",
-   "categoryId": "aab8cf46",
+   "categoryId": "650a038a",
    "images": [
     "uploads/mx8kztpk-15ba22d8.jpg"
    ],
@@ -455,7 +455,8 @@
    ],
    "hidden": false,
    "order": 23,
-   "createdAt": "2026-12-04T06:07:00.395Z"
+   "createdAt": "2026-12-04T06:07:00.395Z",
+   "updatedAt": "2026-12-22T03:22:01.049Z"
   },
   {
    "id": "bb586514b3",
@@ -563,10 +564,10 @@
   },
   {
    "id": "5f39a190b8",
-   "title": "红玫瑰双层花束",
+   "title": "婚礼花束",
    "desc": "",
    "price": "198",
-   "categoryId": "ae4c8b4c",
+   "categoryId": "650a038a",
    "images": [
     "uploads/mx8kzttj-50e6403e.jpg"
    ],
@@ -576,7 +577,8 @@
    ],
    "hidden": false,
    "order": 31,
-   "createdAt": "2026-12-04T06:07:00.537Z"
+   "createdAt": "2026-12-04T06:07:00.537Z",
+   "updatedAt": "2026-12-22T03:22:25.728Z"
   },
   {
    "id": "71682288a0",
@@ -1413,7 +1415,7 @@
    "title": "红玫瑰手扎花束",
    "desc": "",
    "price": "98",
-   "categoryId": "ae4c8b4c",
+   "categoryId": "650a038a",
    "images": [
     "uploads/mx8kzujv-3700a03b.jpg"
    ],
@@ -1422,7 +1424,8 @@
    ],
    "hidden": false,
    "order": 81,
-   "createdAt": "2026-12-04T06:07:01.486Z"
+   "createdAt": "2026-12-04T06:07:01.486Z",
+   "updatedAt": "2026-12-22T03:23:10.757Z"
   },
   {
    "id": "b0a3e8daff",
@@ -1439,23 +1442,6 @@
    "hidden": false,
    "order": 82,
    "createdAt": "2026-12-04T06:07:01.503Z"
-  },
-  {
-   "id": "d1956db691",
-   "title": "芦苇尤加利花束",
-   "desc": "",
-   "price": "",
-   "categoryId": "ae4c8b4c",
-   "images": [
-    "uploads/mx8kzukx-bb4f2a4d.jpg"
-   ],
-   "tags": [
-    "森系",
-    "芦苇"
-   ],
-   "hidden": false,
-   "order": 83,
-   "createdAt": "2026-12-04T06:07:01.524Z"
   },
   {
    "id": "a49990ba56",
@@ -1819,14 +1805,15 @@
    "title": "002",
    "desc": "",
    "price": "98",
-   "categoryId": "2f870ca8",
+   "categoryId": "ae4c8b4c",
    "images": [
     "uploads/mxdgcfvz-30bbe4a8.jpg"
    ],
    "tags": [],
    "hidden": false,
    "order": 108,
-   "createdAt": "2026-12-07T15:56:25.039Z"
+   "createdAt": "2026-12-07T15:56:25.039Z",
+   "updatedAt": "2026-12-22T03:23:33.861Z"
   },
   {
    "id": "ea85837bd5",
@@ -1889,10 +1876,10 @@
   },
   {
    "id": "a06be23717",
-   "title": "007",
+   "title": "月子花篮",
    "desc": "",
    "price": "98",
-   "categoryId": "2f870ca8",
+   "categoryId": "6250481c",
    "images": [
     "uploads/mxqxate1-594450c2.jpg"
    ],
@@ -1901,7 +1888,8 @@
    ],
    "hidden": false,
    "order": 113,
-   "createdAt": "2026-12-17T02:11:49.698Z"
+   "createdAt": "2026-12-17T02:11:49.698Z",
+   "updatedAt": "2026-12-22T03:23:51.579Z"
   },
   {
    "id": "c61dd704e5",
@@ -1950,14 +1938,15 @@
    "title": "011",
    "desc": "",
    "price": "120",
-   "categoryId": "ae4c8b4c",
+   "categoryId": "9972cd28",
    "images": [
     "uploads/mxu6eezx-63fae8fe.jpg"
    ],
    "tags": [],
    "hidden": false,
    "order": 117,
-   "createdAt": "2026-12-19T08:49:35.679Z"
+   "createdAt": "2026-12-19T08:49:35.679Z",
+   "updatedAt": "2026-12-22T03:24:04.383Z"
   },
   {
    "id": "0293cb5dd4",
