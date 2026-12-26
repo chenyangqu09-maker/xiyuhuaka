@@ -19,27 +19,27 @@
   {
    "id": "ae4c8b4c",
    "name": "花束",
-   "order": 1
+   "order": 2
   },
   {
    "id": "650a038a",
    "name": "婚礼手捧",
-   "order": 3
+   "order": 4
   },
   {
    "id": "6250481c",
    "name": "花盒花篮",
-   "order": 4
+   "order": 5
   },
   {
    "id": "aab8cf46",
    "name": "场景布置",
-   "order": 5
+   "order": 6
   },
   {
    "id": "9972cd28",
    "name": "创意定制",
-   "order": 6
+   "order": 7
   },
   {
    "id": "2f870ca8",
@@ -49,7 +49,12 @@
   {
    "id": "3102e8d8",
    "name": "男士花束",
-   "order": 2
+   "order": 3
+  },
+  {
+   "id": "3ebacda5",
+   "name": "圣诞限定",
+   "order": 1
   }
  ],
  "works": [
@@ -2411,6 +2416,196 @@
    "categoryIds": [
     "2f870ca8"
    ]
+  },
+  {
+   "id": "3cb699f8c3",
+   "title": "圣诞苹果杯",
+   "desc": "",
+   "price": "25",
+   "categoryIds": [
+    "3ebacda5",
+    "9972cd28"
+   ],
+   "categoryId": "3ebacda5",
+   "images": [
+    "uploads/my1l2j0g-72e03647.jpg"
+   ],
+   "tags": [
+    "圣诞"
+   ],
+   "hidden": false,
+   "order": 123,
+   "createdAt": "2026-12-24T13:14:48.093Z",
+   "updatedAt": "2026-12-24T13:15:18.471Z"
+  },
+  {
+   "id": "8c554a0e81",
+   "title": "茉莉花盒",
+   "desc": "",
+   "price": "75",
+   "categoryIds": [
+    "9972cd28"
+   ],
+   "categoryId": "9972cd28",
+   "images": [
+    "uploads/my1l41ge-9251135e.jpg"
+   ],
+   "tags": [
+    "茉莉"
+   ],
+   "hidden": false,
+   "order": 124,
+   "createdAt": "2026-12-24T13:16:03.585Z",
+   "updatedAt": "2026-12-24T13:16:03.585Z"
+  },
+  {
+   "id": "6353844efd",
+   "title": "哇哈哈抱抱桶",
+   "desc": "",
+   "price": "68",
+   "categoryIds": [
+    "9972cd28"
+   ],
+   "categoryId": "9972cd28",
+   "images": [
+    "uploads/my4iymbx-8ae7db92.jpg"
+   ],
+   "tags": [],
+   "hidden": false,
+   "order": 125,
+   "createdAt": "2026-12-26T14:39:09.910Z",
+   "updatedAt": "2026-12-26T14:39:09.910Z"
+  },
+  {
+   "id": "73efdf9ebb",
+   "title": "圣诞限定",
+   "desc": "",
+   "price": "128",
+   "categoryIds": [
+    "3ebacda5"
+   ],
+   "categoryId": "3ebacda5",
+   "images": [
+    "uploads/my4izfej-67ade660.jpg"
+   ],
+   "tags": [],
+   "hidden": false,
+   "order": 126,
+   "createdAt": "2026-12-26T14:39:42.367Z",
+   "updatedAt": "2026-12-26T14:39:42.367Z"
+  },
+  {
+   "id": "b7022c586b",
+   "title": "粉色小花束02",
+   "desc": "",
+   "price": "58",
+   "categoryIds": [
+    "ae4c8b4c"
+   ],
+   "categoryId": "ae4c8b4c",
+   "images": [
+    "uploads/my4j03xm-7003c3d5.jpg"
+   ],
+   "tags": [],
+   "hidden": false,
+   "order": 127,
+   "createdAt": "2026-12-26T14:40:13.636Z",
+   "updatedAt": "2026-12-26T14:40:13.636Z"
+  },
+  {
+   "id": "8625971e89",
+   "title": "圣诞花束02",
+   "desc": "",
+   "price": "120",
+   "categoryIds": [
+    "3ebacda5"
+   ],
+   "categoryId": "3ebacda5",
+   "images": [
+    "uploads/my4j0tio-031a4c7e.jpg"
+   ],
+   "tags": [],
+   "hidden": false,
+   "order": 128,
+   "createdAt": "2026-12-26T14:40:40.151Z",
+   "updatedAt": "2026-12-26T14:40:40.151Z"
+  },
+  {
+   "id": "4067a36f00",
+   "title": "苹果杯",
+   "desc": "",
+   "price": "25",
+   "categoryIds": [
+    "3ebacda5"
+   ],
+   "categoryId": "3ebacda5",
+   "images": [
+    "uploads/my4j1wo7-4018bd4a.jpg",
+    "uploads/my4j1x0s-e3803751.jpg",
+    "uploads/my4j1x71-6ce5c9a9.jpg"
+   ],
+   "tags": [],
+   "hidden": false,
+   "order": 129,
+   "createdAt": "2026-12-26T14:41:31.411Z",
+   "updatedAt": "2026-12-26T14:41:31.411Z"
+  },
+  {
+   "id": "c3eb43e40b",
+   "title": "冬日花束",
+   "desc": "",
+   "price": "120",
+   "categoryIds": [
+    "3ebacda5"
+   ],
+   "categoryId": "3ebacda5",
+   "images": [
+    "uploads/my4j2qra-6e72dfbb.jpg"
+   ],
+   "tags": [],
+   "hidden": false,
+   "order": 130,
+   "createdAt": "2026-12-26T14:42:07.692Z",
+   "updatedAt": "2026-12-26T14:42:07.692Z"
+  },
+  {
+   "id": "42dccb4313",
+   "title": "冬日花束02",
+   "desc": "",
+   "price": "98",
+   "categoryIds": [
+    "3ebacda5"
+   ],
+   "categoryId": "3ebacda5",
+   "images": [
+    "uploads/my4j3am0-64ace1fb.jpg"
+   ],
+   "tags": [],
+   "hidden": false,
+   "order": 131,
+   "createdAt": "2026-12-26T14:42:31.760Z",
+   "updatedAt": "2026-12-26T14:42:31.760Z"
+  },
+  {
+   "id": "f1d594b40e",
+   "title": "婚车布置",
+   "desc": "",
+   "price": "368",
+   "categoryIds": [
+    "9972cd28",
+    "650a038a",
+    "aab8cf46"
+   ],
+   "categoryId": "9972cd28",
+   "images": [
+    "uploads/my4j3syh-2926cbbb.jpg",
+    "uploads/my4j3t5a-f1f6479a.jpg"
+   ],
+   "tags": [],
+   "hidden": false,
+   "order": 132,
+   "createdAt": "2026-12-26T14:43:05.669Z",
+   "updatedAt": "2026-12-26T14:43:05.669Z"
   }
  ]
 }
